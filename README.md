@@ -1,30 +1,96 @@
 # UCL 今天吃啥
 
-- **快速盲投** 默认由房主逐个确认 3 家，也可选 4 家或 5 家；跳过的餐厅不计入名额。
-- **完整筛选** 房主可以选「全部区域」以覆盖整库中可选的餐厅，预算和忌口仍会生效。每位成员先标记保留或排除，再从共同保留的餐厅里各投一票。只剩一家时直接拍板，最高票并列时抽签。
+给在伦敦约饭的朋友用的选店工具。先按区域、预算和忌口缩小范围，再一起盲投。饭局结束后，可以记下点过的菜和评分，给下一次推荐做参考。
 
-快选和逐家投票可左滑跳过、右滑加入或保留，也支持鼠标拖动、按钮和左右方向键。快速投票和完整初筛标完最后一家时自动提交。多人尚未投完时仍可修改已提交的选择。网络失败时保留本地草稿并提供重试。
+[在线体验](https://ucl-eat-picker.ochre-ghost-4070.chatgpt.site/) · [选店玩法](#选店玩法) · [本地运行](#本地运行) · [联机部署](#联机部署) · [贡献指南](#贡献指南)
 
-## 本地体验
+## 选店玩法
 
-运行 `python3 -m http.server 8080 --bind 127.0.0.1`，打开 `http://127.0.0.1:8080`。本地房间与餐厅库编辑保存在浏览器中，房间可用模拟课友体验多人投票。
+1. **建房** — 选定 UCL 步行圈、Chinatown / Soho 或 King’s Cross，按需添加预算和就餐条件，把邀请链接发给同桌。
+2. **选候选** — 快速盲投由房主确认 3–5 家，跳过的店不占名额。完整筛选则由全员逐家标记，再从共同保留的店里各投一票。
+3. **拍板** — 快投从全员保留的店里等概率抽签。完整筛选按终选票数决定，最高票并列时抽签。结果页可以查看入签名单、抽中编号和随机数，也可以重播。
+4. **记一餐** — 在结果页点「吃过了 · 写餐后评价」，记下评分、点过的菜和短评。也可以在首页「餐后评价」或餐厅库「菜品与评价」补记。
+
+快选和逐家投票支持左滑跳过、右滑加入或保留，也支持鼠标拖动、按钮和方向键。快投和完整初筛标完最后一家后自动提交。如果提交失败，草稿会保留，可以重试。
+
+快选提供「少重复」「纯随机」「按口味推荐」三种发牌顺序。按口味推荐会参考过去的用餐评分，以及同桌主动分享的菜系与风味分数。最终抽签独立进行，每家入签餐厅机会相同。
+
+## 本地运行
+
+用 Python 3 启动静态服务器即可体验。打开 [http://127.0.0.1:8080](http://127.0.0.1:8080) 后，创建房间并点「模拟课友」可测试多人流程。
+
+```bash
+git clone https://github.com/XingYujieee/ucl-eat-picker.git
+cd ucl-eat-picker
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+本地体验的房间、餐厅库编辑和评价保存在当前浏览器。跨设备联机需要部署 Worker 和 Supabase。
 
 ## 联机部署
 
-- Supabase SQL Editor 运行 `supabase_schema.sql`。饭局表仅供授权后的房间操作使用。
-- Sites 的服务端环境变量包括 `SUPABASE_URL`、`SUPABASE_PUBLISHABLE_KEY` 和 `ROOM_API_TOKEN`。将代理令牌的 SHA-256 摘要写入 `public.eat_room_api_settings.proxy_token_sha256`。代理验收通过后设 `require_proxy = true`。
-- 使用 `node scripts/build.mjs` 将浏览器资源打包进 Sites Worker。构建从托管站点的 `.openai/hosting.json` 读取站点配置。部署包的服务端入口为 `dist/server/index.js`。
+### 1. 初始化 Supabase
 
-联机饭局使用网站发布的餐厅库。网页编辑器中的改动保存在当前浏览器，导出 JSON 后可替换 `data/restaurants.json` 并重新发布。
+在自己的 Supabase 项目里运行 [supabase_schema.sql](supabase_schema.sql)。它创建房间表、房间操作函数和 Realtime 通知逻辑。
 
-## 技术栈和后续路线图
+生成随机代理令牌并计算 SHA-256 摘要。后续将原始令牌填入 Worker，只把摘要写入 Supabase。
 
-**现有实现**使用原生 HTML、CSS、JavaScript 和同源 Cloudflare Worker。Supabase Postgres 集中控制房间阶段和投票，Realtime 发送房间变化通知。抽签由 Postgres 生成随机数并记录候选顺序、编号和结果；前端按这份记录播放开奖。快速盲投提供少重复、纯随机和按口味推荐。菜图需要有菜品名与来源页，保留来源链接；菜单核价独立记录。
+```bash
+room_proxy_token="$(openssl rand -hex 32)"
+printf '%s' "$room_proxy_token" | openssl dgst -sha256
+```
 
-**餐后评价和口味推荐** 开奖结果、首页「餐后评价」和餐厅库「菜品与评价」都能进入评价。每次实际用餐可记录 1–5 分、点过的菜和短评，保存在当前浏览器。已抽中的待评价饭局不计入口味模型。按口味推荐用评分更新菜系和风味特征向量，少样本会向中性收缩。根据房间成员提供的特征向量算推荐权重，在通过原有区域、预算和忌口筛选的候选里加权随机。同桌可在个人设置主动分享有限的菜系与风味分数，关闭后下次更新房间资料时会移除自己的分数。评价文本、具体菜名和历史均留在浏览器。最终抽签继续按候选池等概率开奖。
+在新项目的 SQL Editor 写入摘要并启用代理校验。
 
-**后续实验 · JEPA** 当前是可解释的特征加权基线。可参考 [JEPA4Rec](https://openreview.net/forum?id=0Qbwjd0fxB)，用用户同意参与训练的历史餐次作为上下文，从时间上预测下一次见到的餐厅向量。在部署前用按时间划分和冷启动分组，对照本版基线检查命中率、候选覆盖率和重复推荐率。跨设备同步本人评价需要账号与独立的 Supabase 行级权限，属于后续工作。
+```sql
+insert into public.eat_room_api_settings (singleton, proxy_token_sha256, require_proxy)
+values (true, '<替换为 SHA-256 的 64 位十六进制摘要>', true);
+```
 
-**后续实现 · 小红书优先的中文口碑** 计划新增 `restaurant_review_sources`，保存用户添加的原帖链接、平台、日期和口味标签，优先展示与当前门店对应的小红书内容。先做链接收藏与人工核对，再评估平台允许的接入方式。外部口碑与自评、官方价格分别标注来源。
+### 2. 构建并发布 Worker
 
-交互参考了 [Apple 的动效指南](https://developer.apple.com/design/human-interface-guidelines/motion) 与 [Linear 的界面更新](https://linear.app/changelog/2026-03-12-ui-refresh)。
+在 Node.js 环境中执行构建，产物入口为 `dist/server/index.js`。仓库中的 [.openai/hosting.json](.openai/hosting.json) 对应现有演示站。使用 Sites 自部署时，请把其中的项目 ID 换成自己的。
+
+```bash
+node scripts/build.mjs
+```
+
+在部署平台设置 Worker 服务端变量。
+
+| 变量 | 填写内容 |
+| --- | --- |
+| `SUPABASE_URL` | 自己的 Supabase 项目 URL |
+| `SUPABASE_PUBLISHABLE_KEY` | 项目的 publishable key |
+| `ROOM_API_TOKEN` | 上一步生成的原始令牌 |
+
+发布后，用两个独立浏览器会话建房和加入，检查双方的提交状态及时同步，并收到同一个开奖结果。
+
+## 项目结构
+
+| 文件 | 用途 |
+| --- | --- |
+| [index.html](index.html)、[css/styles.css](css/styles.css) | 页面、响应式布局与开奖动效 |
+| [js/app.js](js/app.js)、[js/taste.js](js/taste.js) | 选店流程、餐后评价与口味推荐 |
+| [js/sync.js](js/sync.js)、[worker/index.mjs](worker/index.mjs) | 本地房间、同源联机接口与实时通知 |
+| [supabase_schema.sql](supabase_schema.sql) | 房间与投票状态、访问校验和服务端开奖 |
+| [data/restaurants.json](data/restaurants.json) | 餐厅、菜品、价格证据和图片来源 |
+
+### 评价与数据来源
+
+评价原文、点单记录和评分保存在当前浏览器。在个人设置里选择分享口味后，房间只收到用于推荐的菜系与风味分数。
+
+菜单价格会附上来源与核对日期，服务费单列。菜图需要能对应到具体菜品，并保留出处。餐厅库里的网页编辑仅在当前浏览器生效，联机房间使用部署时发布的餐厅数据。
+
+## 贡献指南
+
+发现图片和菜名不符、价格过期或门店变更，欢迎提 Issue 或 PR，并附上对应门店、菜名、来源链接和核对日期。修复交互问题时，请附复现步骤和设备或浏览器信息。
+
+更新餐厅数据时，保留现有餐厅 ID，避免影响已保存的饭局和评价。提交前可运行 `node scripts/build.mjs`，并在本地走完一次快选、投票和开奖流程。
+
+## 路线图
+
+- 跨设备同步个人评价。
+- 按门店整理中文口碑来源，优先收录可核对的小红书原帖。
+- 用经同意的历史餐次评估 JEPA 推荐模型，并与当前的评分加权基线对照。 [JEPA4Rec 论文](https://openreview.net/forum?id=0Qbwjd0fxB)
+
+项目目前处于私有开发阶段。开源许可证会在仓库公开时随项目发布。
