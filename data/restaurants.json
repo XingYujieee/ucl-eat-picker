@@ -1,0 +1,1980 @@
+[
+  {
+    "id": "r01",
+    "name": "Master Wei Xi'an Cuisine",
+    "nameZh": "魏氏凉皮（魏姐西安美食）",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · Cosmo Place",
+    "transportText": "距 UCL 主图步行 9 min",
+    "cuisine": "noodles",
+    "cuisineLabel": "中餐·陕西粉面",
+    "rating": 4.5,
+    "googleRating": 4.4,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "noodles",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "牛肉油泼宽面 · Beef Biang Biang",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/Master_Wei_Beef_Biang_Biang_Noodles_Aleksandra_Boruch_London-30_g63frc",
+          "source": "https://www.theinfatuation.com/london/reviews/master-wei"
+        }
+      },
+      {
+        "name": "西安凉皮（无鸡肉款）· Xi’an Liang Pi",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/master-wei/GiuliaVerdinelli_XianLiangpiNoodlesWithoutChicken-2_2520_25282_2529",
+          "source": "https://www.theinfatuation.com/london/reviews/master-wei"
+        }
+      },
+      {
+        "name": "猪肉夹馍 · Xi’an Pulled Pork Burger",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/master-wei/GiuliaVerdinelli_XianPulledPorkBurger-4",
+          "source": "https://www.theinfatuation.com/london/reviews/master-wei"
+        }
+      }
+    ],
+    "pros": "手工宽扯面筋道泼油极香，凉皮和孜然牛肉夹馍出品稳，上菜快不耽误下午上课。",
+    "cons": "12:30 饭点常排 10-15 分钟队；两人小桌偏紧凑，5人以上可能要等拼桌。",
+    "summary": "Bloomsbury 碳水快乐屋，下课馋西北面食首选。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Master+Wei+13+Cosmo+Place+London",
+      "reviews": "https://www.google.com/search?q=Master+Wei+13+Cosmo+Place+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Master+Wei+Xi%27an+Cuisine+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://master-wei.com/"
+    }
+  },
+  {
+    "id": "r02",
+    "name": "Murger Han (Euston)",
+    "nameZh": "韩记肉夹馍（Euston店）",
+    "zone": "ucl_walk",
+    "area": "Euston · Eversholt St",
+    "transportText": "距 UCL 主图步行 7 min",
+    "cuisine": "noodles",
+    "cuisineLabel": "中餐·西北粉面",
+    "rating": 4.3,
+    "googleRating": 4.2,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "慢炖猪肉夹馍 · Pork Murger",
+        "main": true,
+        "photo": {
+          "url": "https://www.x-y.co/client/murgerhan/img/bg-murger-touch.jpg",
+          "source": "https://www.x-y.co/client/murgerhan/#ourmurger"
+        }
+      }
+    ],
+    "pros": "离主校区和 IOE 极近，酥皮肉夹馍掉渣香，酸汤水饺阴雨天喝很暖胃，基本不用排长队。",
+    "cons": "单价近年小涨，部分面食油偏多，重口味咸度较高。",
+    "summary": "Euston 旁稳妥免排队的西北面馆，四五个人随时有位。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Murger+Han+62+Eversholt+Street+NW1+1DA+London",
+      "reviews": "https://www.google.com/search?q=Murger+Han+62+Eversholt+Street+NW1+1DA+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Murger+Han+%28Euston%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.murgerhan.co.uk/portal.aspx"
+    }
+  },
+  {
+    "id": "r03",
+    "name": "Roti King (Euston)",
+    "nameZh": "Roti King 马来印度飞饼",
+    "zone": "ucl_walk",
+    "area": "Euston · Doric Way",
+    "transportText": "距 UCL 主图步行 8 min",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "东南亚·马来咖喱",
+    "rating": 4.6,
+    "googleRating": 4.5,
+    "seatGroup5to6": "hard",
+    "cashOnly": false,
+    "queueLevel": "high",
+    "moodTags": [
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "鸡咖喱配飞饼 · Chicken Roti Canai",
+        "price": 11.75,
+        "main": true
+      },
+      {
+        "name": "炸鸡椰浆饭 · Nasi Lemak",
+        "price": 13.25,
+        "main": true
+      },
+      {
+        "name": "马来拉茶 · Teh Tarik",
+        "price": 4.5
+      },
+      {
+        "name": "仁当牛肉配飞饼 · Roti Canai with Beef Rendang",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/Roti_King_Euston_Roti_Canai_With_Beef_Rendang_AleksandraBoruch_London-14_imuoio",
+          "source": "https://www.theinfatuation.com/london/reviews/roti-king"
+        }
+      },
+      {
+        "name": "马来炒粿条 · Char Kuey Teow",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/Roti_King_Euston_Char_Kuey_Teow_AleksandraBoruch_London-13_urtzdn",
+          "source": "https://www.theinfatuation.com/london/reviews/roti-king"
+        }
+      }
+    ],
+    "pros": "全员清真 Halal 友好，现拉现煎的黄油飞饼蘸浓郁咖喱汁堪称伦敦性价比封神。",
+    "cons": "地下室店面极窄且常年大排长龙（20-40分钟），5人以上极难坐一块，赶课千万别去！",
+    "summary": "口味性价比双绝的马来神店，仅推荐不赶时间且人数≤4时冲。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Roti+King+40+Doric+Way+London",
+      "reviews": "https://www.google.com/search?q=Roti+King+40+Doric+Way+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Roti+King+%28Euston%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://rotiking.com/location/euston/"
+    },
+    "menuEvidence": {
+      "source": "https://rotiking.com/food-drink/",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r04",
+    "name": "Hare & Tortoise (Bloomsbury)",
+    "nameZh": "Hare & Tortoise 日式简餐",
+    "zone": "ucl_walk",
+    "area": "Brunswick Centre",
+    "transportText": "距 IOE / 主图步行 7 min",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·拉面咖喱饭",
+    "rating": 4.3,
+    "googleRating": 4.3,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "座位宽敞大桌多，菜单覆盖饭、面、寿司，再挑剔的五六人团队也能各点各的，上菜神速。",
+    "cons": "味道属于标准连锁水准，不算惊艳型日料；高峰期服务员较忙。",
+    "summary": "UCL 同学团建保底安全牌，空间大、品类全、不踩雷。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Hare+and+Tortoise+Brunswick+Centre+London",
+      "reviews": "https://www.google.com/search?q=Hare+and+Tortoise+Brunswick+Centre+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Hare+%26+Tortoise+%28Bloomsbury%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.hareandtortoise.co.uk/contact"
+    }
+  },
+  {
+    "id": "r05",
+    "name": "Chilli Cool",
+    "nameZh": "老地方川菜（Bloomsbury）",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · Leigh St",
+    "transportText": "距 UCL 主图步行 9 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·川菜合菜",
+    "rating": 4.2,
+    "googleRating": 4.1,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "spicy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "就在学校东侧步行圈，五六个人点四五个大菜配米饭平摊很划算，够辣够下饭，也有不辣炒菜。",
+    "cons": "装修比较老旧，重油重盐，一两个人去不好点菜，人多去才划算。",
+    "summary": "学校旁边就能吃到的地道下饭川菜，最适合 4–6 人一起点桌菜。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Chilli+Cool+15+Leigh+Street+London",
+      "reviews": "https://www.google.com/search?q=Chilli+Cool+15+Leigh+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Chilli+Cool+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://chillicooluk.com/"
+    }
+  },
+  {
+    "id": "r06",
+    "name": "Farmer J (Tottenham Court Rd)",
+    "nameZh": "Farmer J 烤肉能量餐盘",
+    "zone": "ucl_walk",
+    "area": "Fitzrovia · 237–238 Tottenham Court Road",
+    "transportText": "距 UCL 主图步行 9 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·现烤热食餐盘",
+    "rating": 4.7,
+    "googleRating": 4.7,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry",
+      "fast_serve",
+      "healthy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "烟熏安乔辣椒烤鸡 · Smoky Ancho Harissa Chicken",
+        "main": true,
+        "photo": {
+          "url": "https://www.farmerj.com/wp-content/uploads/2022/12/FJ-Website-Image-PNGs-Autumn-26-18-300x300.png",
+          "source": "https://www.farmerj.com/fieldtrays/"
+        }
+      },
+      {
+        "name": "炙烤牛腹排 · Charred Flank Steak",
+        "main": true,
+        "photo": {
+          "url": "https://www.farmerj.com/wp-content/uploads/2022/11/FJ-Menu-6-300x300.png",
+          "source": "https://www.farmerj.com/fieldtrays/"
+        }
+      }
+    ],
+    "pros": "不是冰冷白人饭！全是刚出炉的热烤牛排/鸡腿配芝士通心粉，免服务费，3分钟拿到手。",
+    "cons": "午休高峰排队队伍长但移动极快；堂食座位不多，5人以上可能要分坐或带回学校吃。",
+    "summary": "",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Farmer+J+237-238+Tottenham+Court+Road+W1T+7QP+London",
+      "reviews": "https://www.google.com/search?q=Farmer+J+237-238+Tottenham+Court+Road+W1T+7QP+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Farmer+J+%28Tottenham+Court+Rd%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.farmerj.com/location/tottenham-court-road/"
+    }
+  },
+  {
+    "id": "r07",
+    "name": "Busaba Bloomsbury",
+    "nameZh": "Busaba 泰式餐厅",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · Store St",
+    "transportText": "距 UCL 主图步行 7 min",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "东南亚·泰餐",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "店内有专属大木桌极其适合 5–6 人聚餐聊天，泰式炸鱿鱼必点，出示 UCL 学生证常有折扣。",
+    "cons": "店内灯光非常暗（氛围感强但看菜单费劲），部分炒河粉口味偏甜。",
+    "summary": "Store St 氛围感大桌泰餐，同学下课慢聊聚餐超舒服。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Busaba+Bloomsbury+22+Store+Street+London",
+      "reviews": "https://www.google.com/search?q=Busaba+Bloomsbury+22+Store+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Busaba+Bloomsbury+London+%E4%BC%A6%E6%95%A6"
+    },
+    "unavailable": true,
+    "statusNote": "Store Street 店已从品牌门店列表移除，可选 Soho 店。"
+  },
+  {
+    "id": "r08",
+    "name": "Pho (Stephen Street)",
+    "nameZh": "Pho 越南牛肉河粉",
+    "zone": "ucl_walk",
+    "area": "Fitzrovia · Stephen St",
+    "transportText": "距 UCL 主图步行 8 min",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "东南亚·越南河粉",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup",
+      "healthy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "慢煮牛腩河粉 · Beef Brisket Phở",
+        "price": 13.95,
+        "main": true
+      },
+      {
+        "name": "牛肉三拼河粉 · Beef Combo Phở",
+        "price": 15.25,
+        "main": true
+      },
+      {
+        "name": "蔬菜脆春卷 · Crispy Spring Rolls",
+        "price": 7.75,
+        "photo": {
+          "url": "https://pho-media.sp.works/wp-content/uploads/2024/10/4-1.png.webp",
+          "source": "https://www.phocafe.co.uk/menus/?pm=sides"
+        }
+      }
+    ],
+    "pros": "清汤牛骨熬底完全不腻，辣酱香菜全部放在桌上自己加（忌口极度友好），伦敦刮风下雨天救星。",
+    "cons": "清淡挂口味，想吃重油重辣的同学可能会觉得不够过瘾。",
+    "summary": "阴冷天一碗热牛骨汤下肚超治愈，全员忌口都能轻松兼容。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Pho+6+Stephen+Street+London",
+      "reviews": "https://www.google.com/search?q=Pho+6+Stephen+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Pho+%28Stephen+Street%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.phocafe.co.uk/all-locations/"
+    },
+    "menuEvidence": {
+      "source": "https://content.phocafe.co.uk/wp-content/uploads/2026/06/Pho_Main-Menu_web.pdf",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r09",
+    "name": "Eat Tokyo (Museum Street)",
+    "nameZh": "Eat Tokyo 日料食堂（大英博物馆店）",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · Museum St",
+    "transportText": "距 UCL 主图步行 11 min",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·便当刺身鳗鱼饭",
+    "rating": 4.5,
+    "googleRating": 4.4,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "high",
+    "moodTags": [
+      "rice_curry",
+      "noodles"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "菜单厚如新华字典，巨型便当盒分量感人，刺身厚切性价比在伦敦日料里数一数二。",
+    "cons": "饭点门口经常排长队，阿姨服务比较风风火火，吃完不太适合久坐闲聊。",
+    "summary": "伦敦高性价比厚切刺身与便当神店，错峰去体验最佳。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Eat+Tokyo+Holborn+27+Museum+Street+London",
+      "reviews": "https://www.google.com/search?q=Eat+Tokyo+Holborn+27+Museum+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Eat+Tokyo+%28Museum+Street%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.eattokyo.co.uk/holborn"
+    }
+  },
+  {
+    "id": "r10",
+    "name": "Bibimbap Fitzrovia",
+    "nameZh": "Bibimbap 石锅拌饭专门店",
+    "zone": "ucl_walk",
+    "area": "Goodge St · Charlotte St",
+    "transportText": "距 UCL 主图步行 7 min",
+    "cuisine": "korean",
+    "cuisineLabel": "韩餐·石锅拌饭炸鸡",
+    "rating": 4.3,
+    "googleRating": 4.3,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "石锅拌饭 · Dolsot Bibimbap（配料可选）",
+        "main": true,
+        "photo": {
+          "url": "https://media.timeout.com/images/57996/750/422/image.jpg",
+          "source": "https://www.timeout.com/london/restaurants/bi-bim-bap-1"
+        }
+      }
+    ],
+    "pros": "Charlotte St 美食街上性价比最高的一家，石锅烧得滚烫锅巴巨脆，拌饭辣酱自己挤，不吃辣也能吃。",
+    "cons": "桌子比较紧凑，墙上贴满便利贴略显拥挤，超过 5 人需要等大桌。",
+    "summary": "",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Bibimbap+10+Charlotte+Street+London",
+      "reviews": "https://www.google.com/search?q=Bibimbap+10+Charlotte+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Bibimbap+Fitzrovia+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r11",
+    "name": "Franco Manca (Russell Square)",
+    "nameZh": "Franco Manca 酸种窑烤披萨",
+    "zone": "ucl_walk",
+    "area": "Russell Sq · Bernard St",
+    "transportText": "距 UCL 主图步行 6 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·意式窑烤披萨",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "玛格丽特酸种披萨",
+        "price": 9.95,
+        "main": true,
+        "photo": {
+          "url": "https://www.francomanca.co.uk/wp-content/uploads/2025/06/The-No.2-Margherita-e1749625133407-768x615.jpg",
+          "source": "https://www.francomanca.co.uk/menu/"
+        }
+      },
+      {
+        "name": "火腿野菇酸种披萨 · Prosciutto & Funghi",
+        "price": 12.95,
+        "main": true,
+        "photo": {
+          "url": "https://www.francomanca.co.uk/wp-content/uploads/2025/06/The-No.4-Prosciutto-Funghi-e1749625250853.jpg",
+          "source": "https://www.francomanca.co.uk/menu/"
+        }
+      },
+      {
+        "name": "烟熏辣萨拉米酸种披萨",
+        "price": 13.95,
+        "main": true,
+        "photo": {
+          "url": "https://www.francomanca.co.uk/wp-content/uploads/2025/06/The-No7-Spicy-Salami-e1749625496525.jpg",
+          "source": "https://www.francomanca.co.uk/menu/"
+        }
+      }
+    ],
+    "pros": "实付十三镑就能在伦敦堂食吃饱！现烤发酵酸种饼边韧香，场地宽敞五六个人随时能坐下分享几种口味。",
+    "cons": "披萨中间饼底偏湿软（正宗那不勒斯风格），不喜欢软底披萨的慎选。",
+    "summary": "月底省钱聚餐利器，大桌好坐、平价好吃的窑烤披萨。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Franco+Manca+Bernard+Street+Russell+Square+London",
+      "reviews": "https://www.google.com/search?q=Franco+Manca+Bernard+Street+Russell+Square+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Franco+Manca+%28Russell+Square%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.francomanca.co.uk/restaurants/russell-square/"
+    },
+    "menuEvidence": {
+      "source": "https://www.francomanca.co.uk/wp-content/uploads/2026/09/FM-MENU-SEPT-26-L0926P-1.pdf",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "可选 12.5%",
+        "pct": 12.5
+      }
+    }
+  },
+  {
+    "id": "r12",
+    "name": "Nando's (Brunswick)",
+    "nameZh": "Nando’s 葡式烤鸡（Brunswick）",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · The Brunswick Centre",
+    "transportText": "Brunswick Centre · Russell Square",
+    "cuisine": "western",
+    "cuisineLabel": "西式·葡式烤鸡简餐",
+    "rating": 4.3,
+    "googleRating": 4.2,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "蝴蝶鸡胸 · Chicken Butterfly（图中配菜另选）",
+        "main": true,
+        "photo": {
+          "url": "https://images.menu.nandos.dev/uk/pe-ri-pe-ri-chicken/640x360/chicken-butterfly-10.Image-16-9.093328.jpg",
+          "source": "https://www.nandos.co.uk/food/menu"
+        }
+      },
+      {
+        "name": "植物鸡肉风味卷 · Great Imitator Wrap（图中配菜另选）",
+        "main": true,
+        "photo": {
+          "url": "https://images.menu.nandos.dev/uk/veggie/640x360/the-great-imitator-wrap-Image-16-9.503241.jpg",
+          "source": "https://www.nandos.co.uk/food/menu"
+        }
+      }
+    ],
+    "pros": "免 12.5% 服务费立省两镑！各自扫码点自己的不用烦算账，大卡座随便坐，辣度从柠檬香草（不辣）到特辣任选。",
+    "cons": "留子吃多了容易审美疲劳，鸡胸部位偶尔略柴（建议点鸡腿或半鸡）。",
+    "summary": "英国大学生的麦当劳Pro版，免服务费+各自扫码结账零摩擦。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Nando%27s+The+Brunswick+Centre+Russell+Square+London",
+      "reviews": "https://www.google.com/search?q=Nando%27s+The+Brunswick+Centre+Russell+Square+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Nando%27s+%28Brunswick%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.nandos.co.uk/restaurants/brunswick"
+    }
+  },
+  {
+    "id": "r13",
+    "name": "Ippudo (Central St Giles)",
+    "nameZh": "一风堂拉面（TCR店）",
+    "zone": "ucl_walk",
+    "area": "Tottenham Court Rd · St Giles",
+    "transportText": "距 UCL 主图步行 10 min",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·九州豚骨拉面",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "赤丸新味 · Akamaru Modern",
+        "price": 17,
+        "main": true,
+        "photo": {
+          "url": "https://www.ippudo.co.uk/wordpress/wp-content/themes/ippudo-theme/images/menu/i1903_photo_akamaru.png",
+          "source": "https://www.ippudo.co.uk/menu/"
+        }
+      },
+      {
+        "name": "白丸元味 · Shiromaru Classic",
+        "price": 16,
+        "main": true,
+        "photo": {
+          "url": "https://www.ippudo.co.uk/wordpress/wp-content/themes/ippudo-theme/images/menu/i1903_photo_shiromaru.png",
+          "source": "https://www.ippudo.co.uk/menu/"
+        }
+      },
+      {
+        "name": "蔬菜拉面 · Veggie Ramen",
+        "price": 15,
+        "main": true,
+        "photo": {
+          "url": "https://www.ippudo.co.uk/wordpress/wp-content/uploads/2017/12/ph_02.png",
+          "source": "https://www.ippudo.co.uk/menu/"
+        }
+      }
+    ],
+    "pros": "比一般窄小拉面馆宽敞太多！5–6 个人能轻松坐大桌，细面硬度可选，豚骨汤浓而不腥。",
+    "cons": "主打猪骨汤底（清真慎选，仅有素面）。",
+    "summary": "想吃地道日式豚骨拉面又不想五六个人罚站拆桌时的最佳选择。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Ippudo+Central+Saint+Giles+London",
+      "reviews": "https://www.google.com/search?q=Ippudo+Central+Saint+Giles+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Ippudo+%28Central+St+Giles%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.ippudo.co.uk/menu/"
+    },
+    "menuEvidence": {
+      "source": "https://www.ippudo.co.uk/wordpress/wp-content/uploads/2025/04/GS-Grand-Menu-Apr-2025-web.pdf",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "不加可选服务费",
+        "pct": 0
+      }
+    }
+  },
+  {
+    "id": "r14",
+    "name": "Kanada-Ya (St Giles)",
+    "nameZh": "金田家黑松露拉面",
+    "zone": "ucl_walk",
+    "area": "Tottenham Court Rd · St Giles",
+    "transportText": "距 UCL 主图步行 11 min",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·招牌松露拉面",
+    "rating": 4.6,
+    "googleRating": 4.5,
+    "seatGroup5to6": "hard",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "noodles",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "松露拉面 · Truffle Ramen",
+        "price": 20.95,
+        "main": true,
+        "photo": {
+          "url": "https://live-a-little.com/wp-content/uploads/2018/10/IMG_0920-1024x768.jpg",
+          "source": "https://live-a-little.com/en/2018/10/26/kanada-ya%E3%80%80japanese-restaurant-review-by-japanese/"
+        }
+      },
+      {
+        "name": "元祖豚骨拉面 · Origin Tonkotsu",
+        "price": 16.6,
+        "main": true,
+        "photo": {
+          "url": "https://live-a-little.com/wp-content/uploads/2018/10/IMG_9903-1024x768.jpg",
+          "source": "https://live-a-little.com/en/2018/10/26/kanada-ya%E3%80%80japanese-restaurant-review-by-japanese/"
+        }
+      },
+      {
+        "name": "叉烧饭主食份 · Chashu Don",
+        "price": 16.95,
+        "main": true
+      }
+    ],
+    "pros": "黑松露拉面香气霸道，长期霸榜伦敦拉面 Top 3，汤头醇厚顺滑。",
+    "cons": "店面较小且要求人齐才能入座，5–6 人同行大概率要排队或拆成两桌。",
+    "summary": "伦敦拉面口味天花板，适合 2–4 人小分队去解馋。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Kanada-Ya+64+St+Giles+High+Street+London",
+      "reviews": "https://www.google.com/search?q=Kanada-Ya+64+St+Giles+High+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Kanada-Ya+%28St+Giles%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.kanada-ya.com/menu/KY%20Menu_St%20Giles.pdf"
+    },
+    "menuEvidence": {
+      "source": "https://www.kanada-ya.com/menu/KY%20Menu_St%20Giles.pdf",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "6 人起 12.5%"
+      }
+    }
+  },
+  {
+    "id": "r15",
+    "name": "ICCO - The People's Pizzeria",
+    "nameZh": "ICCO 留子平价现烤披萨",
+    "zone": "ucl_walk",
+    "area": "Goodge Street",
+    "transportText": "距 UCL 主图步行 6 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·极速平价披萨",
+    "rating": 4.4,
+    "googleRating": 4.5,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "意式辣香肠披萨 · Pepperoni",
+        "price": 7.5,
+        "main": true,
+        "photo": {
+          "url": "https://tb-static.uber.com/prod/image-proc/processed_images/91f2ae832b68e23253dcbd1fea3e6072/0fb376d1da56c05644450062d25c5c84.jpeg",
+          "source": "https://icco.co.uk/menu/"
+        }
+      },
+      {
+        "name": "蘑菇披萨 · Funghi",
+        "price": 7,
+        "main": true,
+        "photo": {
+          "url": "https://tb-static.uber.com/prod/image-proc/processed_images/cff96bd0917d6ab3263459b9e040461b/0fb376d1da56c05644450062d25c5c84.jpeg",
+          "source": "https://icco.co.uk/menu/"
+        }
+      },
+      {
+        "name": "玛格丽特披萨 · Margherita",
+        "price": 6.5,
+        "main": true,
+        "photo": {
+          "url": "https://tb-static.uber.com/prod/image-proc/processed_images/63f8cdef0c51f5abb61a3d46085ddf13/0fb376d1da56c05644450062d25c5c84.jpeg",
+          "source": "https://icco.co.uk/menu/"
+        }
+      }
+    ],
+    "pros": "5分钟出炉，肉类提供 Halal 选项，赶课神店。",
+    "cons": "高脚凳快餐环境比较嘈杂，不适合慢悠悠聚餐聊天。",
+    "summary": "Goodge St 传奇穷鬼快乐屋，课间只有半小时也能吃上现烤热食。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=ICCO+46+Goodge+Street+London",
+      "reviews": "https://www.google.com/search?q=ICCO+46+Goodge+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+ICCO+-+The+People%27s+Pizzeria+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://icco.co.uk/pizzerias/fitzrovia/"
+    },
+    "menuEvidence": {
+      "source": "https://icco.co.uk/menu/",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r16",
+    "name": "Ciao Bella",
+    "nameZh": "Ciao Bella 传统意式餐厅",
+    "zone": "ucl_walk",
+    "area": "Bloomsbury · Lamb's Conduit St",
+    "transportText": "距 UCL 主图步行 12 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·经典意大利面",
+    "rating": 4.6,
+    "googleRating": 4.6,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "noodles"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "老牌家庭式意大利馆子，氛围极其热闹欢快，意面分量很大，天气好还能坐文艺街区户外大桌。",
+    "cons": "晚餐时段极其火爆（没预约可能等位），室内说话声音偏吵。",
+    "summary": "Bloomsbury 最热闹正宗的意面老店，适合下课犒劳一顿。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Ciao+Bella+86+Lambs+Conduit+Street+London",
+      "reviews": "https://www.google.com/search?q=Ciao+Bella+86+Lambs+Conduit+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Ciao+Bella+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://ciaobellarestaurant.co.uk/contact-us/"
+    }
+  },
+  {
+    "id": "r17",
+    "name": "Shake Shack (Tottenham Court Rd)",
+    "nameZh": "Shake Shack 美式汉堡",
+    "zone": "ucl_walk",
+    "area": "Tottenham Court Road · 80 New Oxford Street",
+    "transportText": "距 UCL 主图步行 8 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·现煎美式汉堡",
+    "rating": 4.3,
+    "googleRating": 4.3,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "经典芝士牛肉堡 · ShackBurger",
+        "main": true,
+        "photo": {
+          "url": "https://www.shakeshack.co.uk/wp-content/uploads/2026/05/Product_Burgers_ShackBurger-Single_2024_Uncropped.jpg",
+          "source": "https://www.shakeshack.co.uk/menu/"
+        }
+      },
+      {
+        "name": "脆鸡汉堡 · Chicken Shack",
+        "main": true,
+        "photo": {
+          "url": "https://www.shakeshack.co.uk/wp-content/uploads/2023/06/Product_Chicken_ChickenShack_2024_Uncropped.jpg",
+          "source": "https://www.shakeshack.co.uk/menu/"
+        }
+      }
+    ],
+    "pros": "免服务费、自助机点单快，楼上楼下座位宽敞，炸芝士大蘑菇堡连肉食者都夸爆。",
+    "cons": "单个汉堡体积不算大，男生只点一个汉堡不加薯条奶昔可能七分饱。",
+    "summary": "干净省心的美式汉堡快吃局，随时去都有五六人位。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Shake+Shack+80+New+Oxford+Street+WC1A+1HB+London",
+      "reviews": "https://www.google.com/search?q=Shake+Shack+80+New+Oxford+Street+WC1A+1HB+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Shake+Shack+%28Tottenham+Court+Rd%29+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r18",
+    "name": "Marugame Udon (Oxford Circus / St Christopher's)",
+    "nameZh": "丸龟制面（现打日式乌冬）",
+    "zone": "ucl_walk",
+    "area": "St Christopher's Pl · 近Goodge/TCR",
+    "transportText": "距 UCL 步行 14 min / 地铁1站",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·热汤乌冬与天妇罗",
+    "rating": 4.5,
+    "googleRating": 4.5,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "免服务费！",
+    "cons": "自选餐线拿天妇罗时容易手滑夹多超预算；天妇罗放久了略油。",
+    "summary": "伦敦性价比封神的热汤乌冬食堂，免服务费+出餐零等待。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Marugame+Udon+St+Christophers+Place+London",
+      "reviews": "https://www.google.com/search?q=Marugame+Udon+St+Christophers+Place+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Marugame+Udon+%28Oxford+Circus+%2F+St+Christopher%27s%29+London+%E4%BC%A6%E6%95%A6"
+    },
+    "unavailable": true,
+    "statusNote": "St Christopher’s Place 原门店不再列入可选餐厅。"
+  },
+  {
+    "id": "r19",
+    "name": "Four Seasons (Gerrard Street)",
+    "nameZh": "文兴酒家（唐人街烧鸭名店）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Gerrard St",
+    "transportText": "Northern Line 2站 / 约 15 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·粤菜烧腊",
+    "rating": 4.4,
+    "googleRating": 4.1,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "豉油鸡 · Soya Sauce Chicken",
+        "main": true,
+        "photo": {
+          "url": "https://images.squarespace-cdn.com/content/v1/628c15568f227e49673d74fa/c89cdb4f-d3ba-4e4c-a6da-8c910cc873f3/%E8%B1%89%E6%B2%B9%E9%9B%9ESoya+chicken-min.jpg?format=750w",
+          "source": "https://www.fs-restaurants.co.uk/chinatown-gerrard-street"
+        }
+      },
+      {
+        "name": "粤式烧鸭 · Cantonese Roast Duck",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/Four_Seasons_zut31k",
+          "source": "https://www.theinfatuation.com/london/reviews/four-seasons-chinatown"
+        }
+      }
+    ],
+    "pros": "被封为世界最好吃的港式脆皮烧鸭之一，鸭皮油润酥脆蘸酸梅酱绝配，唐人街多家分店大圆桌好坐。",
+    "cons": "粤式酒楼服务态度偏冷淡直接；烧鸭油脂丰厚吃多会腻，建议配一盘清炒时蔬解腻。",
+    "summary": "唐人街必吃招牌脆皮烧鸭，人多点半只鸭加小炒超满足。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Four+Seasons+12+Gerrard+Street+Chinatown+London",
+      "reviews": "https://www.google.com/search?q=Four+Seasons+12+Gerrard+Street+Chinatown+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Four+Seasons+%28Gerrard+Street%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.fs-restaurants.co.uk/chinatown-gerrard-street"
+    }
+  },
+  {
+    "id": "r20",
+    "name": "Gold Mine (Wardour Street)",
+    "nameZh": "金山楼（粤菜点心烧腊）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Wardour St",
+    "transportText": "Northern Line 2站 / 约 15 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·粤菜早茶烧腊",
+    "rating": 4.4,
+    "googleRating": 4.2,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "场地大翻台极快，烧鸭水准与文兴不相上下，中午还能顺便点几笼虾饺烧卖解馋，五六人随时入座。",
+    "cons": "",
+    "summary": "唐人街五六人聚餐喝茶吃烧腊最稳当的大酒楼。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Gold+Mine+102+Wardour+Street+London",
+      "reviews": "https://www.google.com/search?q=Gold+Mine+102+Wardour+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Gold+Mine+%28Wardour+Street%29+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r21",
+    "name": "C&R Cafe Restaurant",
+    "nameZh": "C&R 新加坡马来西亚茶餐厅",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Rupert Court",
+    "transportText": "Northern Line 2站 / 约 15 min",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "东南亚·星马海南鸡叻沙",
+    "rating": 4.5,
+    "googleRating": 4.3,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry",
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "新加坡叻沙 · Singapore Laksa",
+        "main": true,
+        "photo": {
+          "url": "https://hungru.co/hungru-public/review-media/omer-lugassi/omer-lugassi-london-pho/1e5161891efa-1792661152839-asian-soups-1-b.webp",
+          "source": "https://hungru.co/dishes/laksa-c-r-cafe-restaurant-london"
+        }
+      }
+    ],
+    "pros": "藏在唐人街小巷里的留子私藏神店！",
+    "cons": "上下两层楼梯较窄，高峰期需在巷口排 10 分钟队，吃完服务员收盘子较快。",
+    "summary": "唐人街性价比之王，想吃海南鸡饭和浓汤叻沙闭眼冲。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=C%26R+Cafe+4+Rupert+Court+W1D+6DY+London",
+      "reviews": "https://www.google.com/search?q=C%26R+Cafe+4+Rupert+Court+W1D+6DY+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+C%26R+Cafe+Restaurant+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.cnrcaferestaurant.com/home-1"
+    }
+  },
+  {
+    "id": "r22",
+    "name": "Wong Kei",
+    "nameZh": "旺记茶餐厅（唐人街传奇快餐）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Wardour St",
+    "transportText": "Northern Line 2站 / 约 15 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·港式碟头饭云吞面",
+    "rating": 4.1,
+    "googleRating": 4,
+    "seatGroup5to6": "easy",
+    "cashOnly": true,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "云吞面配脆皮烧肉 · Wonton Noodle Soup with Crispy Pork",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/AleksandraBoruch_WongKei_WontonAndCrispyPorkNoodleSoup9",
+          "source": "https://www.theinfatuation.com/london/reviews/wong-kei"
+        }
+      }
+    ],
+    "pros": "",
+    "cons": "⚠️ 只收现金 Cash Only（门口有 ATM）！老式港式茶餐厅风格，人少会被安排拼桌。",
+    "summary": "",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Wong+Kei+41+Wardour+Street+London",
+      "reviews": "https://www.google.com/search?q=Wong+Kei+41+Wardour+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Wong+Kei+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r23",
+    "name": "Lanzhou Lamian Noodle Bar",
+    "nameZh": "兰州拉面馆（Leicester Sq旁）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Cranbourn St",
+    "transportText": "Northern Line 3站 / 约 16 min",
+    "cuisine": "noodles",
+    "cuisineLabel": "中餐·现拉牛肉面刀削面",
+    "rating": 4.2,
+    "googleRating": 4.1,
+    "seatGroup5to6": "medium",
+    "cashOnly": true,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "牛肉汤面 · Beef Noodle Soup",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/KarolinaWiercigroch_LanzhouNoodleHouse_BeefNoodleSoup4_l2gvyt",
+          "source": "https://www.theinfatuation.com/london/reviews/lanzhou-noodle-house"
+        }
+      }
+    ],
+    "pros": "橱窗现场手工拉面和削刀削面，面条极其筋道，炒刀削面锅气十足分量超大，营业到很晚。",
+    "cons": "⚠️ 常年偏好/仅收现金（建议带卡也备现金），桌面略油腻，店内座位较挤。",
+    "summary": "半夜或下课想吃一口现削炒刀削面和热牛肉面时的经典老店。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Lanzhou+Lamian+Noodle+Bar+33+Cranbourn+Street+London",
+      "reviews": "https://www.google.com/search?q=Lanzhou+Lamian+Noodle+Bar+33+Cranbourn+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Lanzhou+Lamian+Noodle+Bar+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r24",
+    "name": "Jinli Chinatown",
+    "nameZh": "锦里（唐人街川菜烤鱼）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Leicester St",
+    "transportText": "Northern Line 3站 / 约 16 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·川菜巫山烤鱼",
+    "rating": 4.3,
+    "googleRating": 4.2,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry",
+      "spicy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "五六个人围着一炉热气腾腾的巫山烤鱼（可选不辣蒜香或麻辣）加配菜极其过瘾，百米/小红书常有团购券。",
+    "cons": "",
+    "summary": "五六人下课聚餐吃烤鱼硬菜的热门据点，记得看一眼百米团购。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Jinli+4+Leicester+Street+London",
+      "reviews": "https://www.google.com/search?q=Jinli+4+Leicester+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Jinli+Chinatown+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r25",
+    "name": "Yori Soho / Piccadilly",
+    "nameZh": "Yori 韩式烤肉与部队锅",
+    "zone": "chinatown_soho",
+    "area": "Soho / Piccadilly Circus",
+    "transportText": "地铁 15 min",
+    "cuisine": "korean",
+    "cuisineLabel": "韩餐·炭火烤肉部队锅",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "hot_soup",
+      "rice_curry"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "烤肉桌宽敞，4–6 人点个大部队锅配两盘烤肉分摊下来很合适，小菜免费送。",
+    "cons": "吃完外套容易沾上烤肉油烟味；单点肉盘每份克数不算太大。",
+    "summary": "适合晚课后四五好友一起围炉吃韩式烤肉和芝士部队锅。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Yori+Piccadilly+6+Panton+Street+London",
+      "reviews": "https://www.google.com/search?q=Yori+Piccadilly+6+Panton+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Yori+Soho+%2F+Piccadilly+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://yoriuk.com/branch-locations/"
+    }
+  },
+  {
+    "id": "r26",
+    "name": "Pastaio (Soho)",
+    "nameZh": "Pastaio 手工鲜意面",
+    "zone": "chinatown_soho",
+    "area": "Soho · Ganton St (Carnaby)",
+    "transportText": "步行 16 min / 地铁 12 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·现做手工意面",
+    "rating": 4.5,
+    "googleRating": 4.5,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "比 Padella 好排太多但新鲜手搓意面水准同样极高！大长桌明亮时髦，五六个人坐着超舒服。",
+    "cons": "精致西餐盘量，胃口大的同学建议前菜加一份炸饭团或佛卡夏面包。",
+    "summary": "Carnaby 街区高颜值手工意面，不用苦排一小时队的聪明平替。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Pastaio+19+Ganton+Street+London",
+      "reviews": "https://www.google.com/search?q=Pastaio+19+Ganton+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Pastaio+%28Soho%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.pastaio.co.uk/"
+    }
+  },
+  {
+    "id": "r27",
+    "name": "Koya Soho",
+    "nameZh": "Koya 日式手打乌冬名店",
+    "zone": "chinatown_soho",
+    "area": "Soho · Frith St",
+    "transportText": "Northern Line 2站 / 步行 14 min",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·传统赞岐乌冬",
+    "rating": 4.6,
+    "googleRating": 4.5,
+    "seatGroup5to6": "hard",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "noodles",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "鸭肉乌冬 · Kamo",
+        "price": 19,
+        "main": true
+      },
+      {
+        "name": "蘑菇核桃味噌乌冬 · Kinoko",
+        "price": 16.7,
+        "main": true
+      },
+      {
+        "name": "甜豆腐乌冬 · Kitsune",
+        "price": 15.5,
+        "main": true
+      },
+      {
+        "name": "英式早餐乌冬 · English Breakfast Udon（早餐）",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/Koya_Soho_English_Breakfast_Udon_Aleksandra_Boruch_London-12_ugyiqc",
+          "source": "https://www.theinfatuation.com/london/reviews/koya-bar"
+        }
+      }
+    ],
+    "pros": "米其林推荐级别的日式手打乌冬，冷面蘸热鸭汤（Hiya-Atsu）筋道入魂，高汤鲜美绝伦。",
+    "cons": "⚠️ 店里几乎全是狭长吧台位，超过 3–4 人没法面对面聊天，5人以上慎选！",
+    "summary": "乌冬面控必打卡神店，适合 2–3 人去吃，人多聚餐建议改丸龟或一风堂。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Koya+Soho+50+Frith+Street+London",
+      "reviews": "https://www.google.com/search?q=Koya+Soho+50+Frith+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Koya+Soho+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.koya.co.uk/restaurant/soho"
+    },
+    "menuEvidence": {
+      "source": "https://www.koya.co.uk/restaurant/soho",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r28",
+    "name": "Cafe TPT",
+    "nameZh": "大排档 Cafe TPT（港式煲仔小炒）",
+    "zone": "chinatown_soho",
+    "area": "Chinatown · Wardour St",
+    "transportText": "Northern Line 2站 / 约 15 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·港式煲仔菜奶茶",
+    "rating": 4.3,
+    "googleRating": 4.1,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "锅气极猛的地道港式大排档，脆皮大肠配酸甜酱毫无腥味，冻奶茶茶味醇厚正宗。",
+    "cons": "店面较挤过道窄，低消刷卡门槛或现金政策偶有变动（兜里揣张卡/现金更稳）。",
+    "summary": "唐人街充满烟火气的港式小炒煲仔档，重度粤菜爱好者心头好。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Cafe+TPT+21+Wardour+Street+London",
+      "reviews": "https://www.google.com/search?q=Cafe+TPT+21+Wardour+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Cafe+TPT+London+%E4%BC%A6%E6%95%A6"
+    },
+    "unavailable": true,
+    "statusNote": "Wardour Street 原门店已停业。"
+  },
+  {
+    "id": "r29",
+    "name": "Dishoom King's Cross",
+    "nameZh": "Dishoom 孟买复古印度菜",
+    "zone": "kings_cross",
+    "area": "King's Cross · Granary Sq",
+    "transportText": "公交/步行 16 min · 地铁1站",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "南亚·精致孟买咖喱烤肉",
+    "rating": 4.8,
+    "googleRating": 4.7,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "medium",
+    "moodTags": [
+      "rice_curry"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "番茄咖喱鸡 · Chicken Ruby",
+        "price": 18.9,
+        "main": true
+      },
+      {
+        "name": "招牌黑扁豆 · House Black Daal",
+        "price": 11.7,
+        "photo": {
+          "url": "https://cdn.sanity.io/images/daku84np/production/0736e6ef1d4fac32d6d2d8da63d85bd66bcb38d6-1200x1800.jpg?fit=max&w=640&auto=format",
+          "source": "https://www.dishoom.com/vaisakhi/"
+        }
+      },
+      {
+        "name": "蒜香馕 · Garlic Naan",
+        "price": 5.6
+      }
+    ],
+    "pros": "伦敦必吃榜常青树！旧火车仓库改造的三层复古大空间巨美，6人以下白天还能直接预约大桌，鸡肉羊肉均为 Halal。",
+    "cons": "周五周六晚间没预约要排长队（中午下课去非常好进！）；黑扁豆咖喱偏浓郁奶油口。",
+    "summary": "环境、服务与口味全部拉满的聚餐天花板，中午去几乎不排队。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Dishoom+5+Stable+Street+Kings+Cross+London",
+      "reviews": "https://www.google.com/search?q=Dishoom+5+Stable+Street+Kings+Cross+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Dishoom+King%27s+Cross+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.dishoom.com/kings-cross/"
+    },
+    "menuEvidence": {
+      "source": "https://www.dishoom.com/menu/kings-cross-all-day/",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "可选 12.5%",
+        "pct": 12.5
+      }
+    }
+  },
+  {
+    "id": "r30",
+    "name": "Kimchee (Pancras Square)",
+    "nameZh": "Kimchee 现代韩式料理",
+    "zone": "kings_cross",
+    "area": "King's Cross · Pancras Sq",
+    "transportText": "距 UCL 步行 15 min / 地铁1站",
+    "cuisine": "korean",
+    "cuisineLabel": "韩餐·炭烤牛排石锅汤饭",
+    "rating": 4.3,
+    "googleRating": 4.3,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [],
+    "pros": "落地窗挑高空间极其宽敞干净（完全没有小韩餐馆的油烟局促感），五六人坐大长桌超舒服，午市套餐很划算。",
+    "cons": "辣度偏温和改良版，嗜辣重口星人可能觉得不够劲。",
+    "summary": "King's Cross 宽敞高颜值韩餐，同学聚餐环境体面不踩雷。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Kimchee+2+Pancras+Square+London",
+      "reviews": "https://www.google.com/search?q=Kimchee+2+Pancras+Square+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Kimchee+%28Pancras+Square%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://kimchee.uk.com/"
+    }
+  },
+  {
+    "id": "r31",
+    "name": "Dim Sum Duck",
+    "nameZh": "点心鸭（封神粤式点心烧鸭）",
+    "zone": "kings_cross",
+    "area": "King's Cross · King's Cross Rd",
+    "transportText": "公交/步行 17 min",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中餐·手工粤式点心烧腊",
+    "rating": 4.7,
+    "googleRating": 4.6,
+    "seatGroup5to6": "hard",
+    "cashOnly": false,
+    "queueLevel": "high",
+    "moodTags": [
+      "rice_curry"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "鲜虾韭菜饺 · Prawn & Chive Dumplings",
+        "main": false,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/dimsum-and-duck/GiuliaVerdinelli_DimSumDuck_PrawnAndChiveDumplings1",
+          "source": "https://www.theinfatuation.com/london/reviews/dimsum-and-duck"
+        }
+      },
+      {
+        "name": "鲜肉小笼包 · Shanghai Soup Dumpling",
+        "main": false,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/dimsum-and-duck/GiuliaVerdinelli_DimSumDuck_ShanghaiDumplings4_aYi26H5",
+          "source": "https://www.theinfatuation.com/london/reviews/dimsum-and-duck"
+        }
+      },
+      {
+        "name": "干炒牛河 · Beef Ho Fun",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/dimsum-and-duck/GiuliaVerdinelli_DimSumDuck_BeefHoFun1",
+          "source": "https://www.theinfatuation.com/london/reviews/dimsum-and-duck"
+        }
+      }
+    ],
+    "pros": "公认伦敦最好吃的粤式点心小馆之一！干炒牛河镬气惊人，虾饺肠粉全现包现拉。",
+    "cons": "⚠️ 不接受预约且店面极小，几乎全时段排队 30 分钟以上，5人以上极难同桌，赶时间勿选！",
+    "summary": "口味封神的宝藏粤式点心，仅适合没课悠闲日 2–4 人提前去排。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Dim+Sum+Duck+124+Kings+Cross+Road+London",
+      "reviews": "https://www.google.com/search?q=Dim+Sum+Duck+124+Kings+Cross+Road+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Dim+Sum+Duck+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.dimsumduck.com/locations"
+    }
+  },
+  {
+    "id": "r32",
+    "name": "BAO King's Cross",
+    "nameZh": "BAO 台式刈包与牛肉面",
+    "zone": "kings_cross",
+    "area": "King's Cross · Pancras Sq",
+    "transportText": "距 UCL 步行 15 min / 地铁1站",
+    "cuisine": "chinese_stirfry",
+    "cuisineLabel": "中式·创意台式刈包汤面",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": false,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "台式牛肉汤面",
+        "price": 14.95,
+        "main": true,
+        "photo": {
+          "url": "https://cdn.sanity.io/images/we4m1nyk/production/4f287923af10c7acce478142bcc2dc1da3b65cc2-1200x800.jpg?w=640&auto=format",
+          "source": "https://baolondon.com/delivery/"
+        }
+      },
+      {
+        "name": "卤肉饭 · Lu Rou Fan",
+        "price": 9.95,
+        "main": true
+      },
+      {
+        "name": "经典卤猪肉刈包",
+        "price": 5.75,
+        "photo": {
+          "url": "https://cdn.sanity.io/images/we4m1nyk/production/fde523ef83859b7d88f89513de18a0a1dfa5622e-1200x800.jpg?w=640&auto=format",
+          "source": "https://baolondon.com/delivery/"
+        }
+      },
+      {
+        "name": "麦芽冰淇淋刈包 · Horlicks Bao",
+        "price": 5.5
+      }
+    ],
+    "pros": "King's Cross 分店空间比 Soho 大得多且可订位！好立克冰淇淋炸刈包甜品必点，装潢复古出片。",
+    "cons": "单个刈包只有巴掌大（两口一个），想吃饱一定要配牛肉面或卤肉饭，否则性价比偏低。",
+    "summary": "高颜值创意台式小馆，适合点碗牛肉面配炸冰淇淋刈包。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=BAO+Kings+Cross+4+Pancras+Square+London",
+      "reviews": "https://www.google.com/search?q=BAO+Kings+Cross+4+Pancras+Square+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+BAO+King%27s+Cross+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://baolondon.com/restaurant/bao-kings-cross/"
+    },
+    "menuEvidence": {
+      "source": "https://baolondon.com/restaurant/bao-kings-cross/",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r33",
+    "name": "Lina Stores (King's Cross)",
+    "nameZh": "Lina Stores 薄荷绿手工意面",
+    "zone": "kings_cross",
+    "area": "King's Cross · Stable St",
+    "transportText": "距 UCL 步行 17 min / 地铁1站",
+    "cuisine": "western",
+    "cuisineLabel": "西式·黑松露手工意面",
+    "rating": 4.5,
+    "googleRating": 4.5,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "30 蛋黄细面 · Tagliolini Ai 30 Tuorli",
+        "main": true,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/cms/reviews/lina-stores-kings-cross/GiuliaVerdinelli_LinaStores_TaglioliniAi30Tuorli2",
+          "source": "https://www.theinfatuation.com/london/reviews/lina-stores-kings-cross"
+        }
+      }
+    ],
+    "pros": "King's Cross 店非常宽敞漂亮，薄荷绿装修超治愈，30蛋黄黑松露意面奶香浓郁，5–6 人好坐。",
+    "cons": "意面采用小盘分享制（单盘分量偏精致），服务费收 13.5% 略高于常规 12.5%。",
+    "summary": "想在 Coal Drops Yard 吃一顿精致漂亮饭又不破产的好去处。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Lina+Stores+20+Stable+Street+Kings+Cross+London",
+      "reviews": "https://www.google.com/search?q=Lina+Stores+20+Stable+Street+Kings+Cross+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Lina+Stores+%28King%27s+Cross%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.linastores.co.uk/locations/stable-street-restaurant-delicatessen"
+    }
+  },
+  {
+    "id": "r34",
+    "name": "Casa & Plaza Pastor",
+    "nameZh": "Casa Pastor 墨西哥玉米饼聚餐屋",
+    "zone": "kings_cross",
+    "area": "Coal Drops Yard · King's Cross",
+    "transportText": "距 UCL 步行 18 min / 地铁1站",
+    "cuisine": "western",
+    "cuisineLabel": "西式·墨西哥炭烤 Taco",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "spicy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "菠萝腌猪肉玉米饼 · Al Pastor（三只）",
+        "price": 15,
+        "main": true
+      },
+      {
+        "name": "慢炖牛胸肉玉米饼 · Beef Brisket（三只）",
+        "price": 15,
+        "main": true
+      }
+    ],
+    "pros": "半室外带暖炉的大露台与室内长桌超适合 5–6 个同学下课放松嗨聊，牛胸肉芝士饼拉丝超满足（香菜可要求免放）。",
+    "cons": "Taco 单个分量小，主要靠分享拼盘吃气氛，音乐声音偏大。",
+    "summary": "周五下课和同学庆祝交完 Due 吃 Taco 喝饮料的快乐据点。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Casa+Pastor+Coal+Drops+Yard+London",
+      "reviews": "https://www.google.com/search?q=Casa+Pastor+Coal+Drops+Yard+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Casa+%26+Plaza+Pastor+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.tacoselpastor.co.uk/locations/kings-cross/menu/"
+    },
+    "menuEvidence": {
+      "source": "https://www.tacoselpastor.co.uk/locations/kings-cross/menu/",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "r35",
+    "name": "Honest Burgers (Warren Street)",
+    "nameZh": "Honest Burgers 迷迭香薯条汉堡",
+    "zone": "ucl_walk",
+    "area": "Warren St · Meard/Warren St",
+    "transportText": "距 UCL 主图步行 5 min",
+    "cuisine": "western",
+    "cuisineLabel": "西式·英式手作牛肉堡",
+    "rating": 4.5,
+    "googleRating": 4.5,
+    "seatGroup5to6": "medium",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "泡菜烧烤牛肉堡 · Warren St Local Burger",
+        "main": true,
+        "photo": {
+          "url": "https://www.honestburgers.co.uk/wp-content/uploads/2018/06/korea-page.jpg",
+          "source": "https://www.honestburgers.co.uk/food/burgers/warren-st/"
+        }
+      },
+      {
+        "name": "迷迭香海盐薯条 · Rosemary Salted Chips",
+        "main": false,
+        "photo": {
+          "url": "https://www.honestburgers.co.uk/wp-content/uploads/2017/10/ChipsBanner.jpg",
+          "source": "https://honestburgers.co.uk/food/sides/rosemary-salted-chips/"
+        }
+      }
+    ],
+    "pros": "所有汉堡默认送一大份封神级迷迭香海盐薯条（不用单点薯条超良心），离主校区和十字楼仅 5 分钟。",
+    "cons": "牛肉饼默认煎至七分熟偏粉红，喜欢全熟的同学点单时记得说 Well Done。",
+    "summary": "UCL 西门 5 分钟直达，冲着那份迷迭香脆薯条也值得去。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Honest+Burgers+Warren+Street+London",
+      "reviews": "https://www.google.com/search?q=Honest+Burgers+Warren+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Honest+Burgers+%28Warren+Street%29+London+%E4%BC%A6%E6%95%A6"
+    }
+  },
+  {
+    "id": "r36",
+    "name": "Taro Soho",
+    "nameZh": "Taro 日式食堂（Soho）",
+    "zone": "chinatown_soho",
+    "area": "Soho · Brewer Street",
+    "transportText": "Brewer Street · Soho",
+    "cuisine": "japanese",
+    "cuisineLabel": "日料·定食便当与乌冬",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "rice_curry",
+      "noodles",
+      "hot_soup",
+      "fast_serve"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "照烧鸡便当 · Chicken Teriyaki Bento",
+        "price": 19.9,
+        "main": true,
+        "photo": {
+          "url": "https://rs-menus-api.roocdn.com/images/ca551df9-15cd-4ac9-aa1c-67b3a4ae43e5/image.jpeg?width=660&height=500&auto=webp&format=jpg&fit=crop",
+          "source": "https://deliveroo.co.uk/menu/london/soho/taro-brewer-street"
+        }
+      },
+      {
+        "name": "炸鸡咖喱饭 · Chicken Katsu Curry",
+        "price": 14.9,
+        "main": true,
+        "photo": {
+          "url": "https://rs-menus-api.roocdn.com/images/ba2dd011-7f70-4929-aafb-6ed8460afe94/image.jpeg?width=660&height=500&auto=webp&format=jpg&fit=crop",
+          "source": "https://deliveroo.co.uk/menu/london/soho/taro-brewer-street"
+        }
+      },
+      {
+        "name": "豚骨拉面 · Tonkotsu Ramen",
+        "price": 14.9,
+        "main": true,
+        "photo": {
+          "url": "https://rs-menus-api.roocdn.com/images/7cfecadd-c9a2-4cee-bf24-5f1d0736f897/image.jpeg?width=660&height=500&auto=webp&format=jpg&fit=crop",
+          "source": "https://deliveroo.co.uk/menu/london/soho/taro-brewer-street"
+        }
+      }
+    ],
+    "pros": "Eat Tokyo 免排队平替！同样是超大日式木盒便当配味噌汤，环境更整洁，4–6 人好入座。",
+    "cons": "天妇罗面衣偏厚一点点，整体中规中矩但很稳。",
+    "summary": "Soho 的日式食堂，可点便当、寿司和热菜。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Taro+Soho+Brewer+Street+London",
+      "reviews": "https://www.google.com/search?q=Taro+Soho+Brewer+Street+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Taro+Soho+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://tarorestaurants.uk/locations/soho/menu/"
+    },
+    "menuEvidence": {
+      "source": "https://tarorestaurants.uk/wp-content/uploads/2026/08/Taro-Brewer-st-Menu-01Aug2026.pdf",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "可选 10%",
+        "pct": 10
+      }
+    }
+  },
+  {
+    "id": "r37",
+    "name": "Noodle Inn (Soho)",
+    "nameZh": "面馆 Noodle Inn（网红拌面大盘鸡）",
+    "zone": "chinatown_soho",
+    "area": "Soho · Old Compton St",
+    "transportText": "Northern Line 2站 / 步行 14 min",
+    "cuisine": "noodles",
+    "cuisineLabel": "中餐·手工拌面小笼包",
+    "rating": 4.6,
+    "googleRating": 4.6,
+    "seatGroup5to6": "hard",
+    "cashOnly": false,
+    "queueLevel": "high",
+    "moodTags": [
+      "noodles",
+      "spicy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "猪肉白菜锅贴 · Pan-fried Pork & Chinese Leaf Dumplings",
+        "main": false,
+        "photo": {
+          "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_640,ar_4:3,g_center,f_webp/images/IMG_3979_mn7bo4",
+          "source": "https://www.theinfatuation.com/london/reviews/noodle-inn"
+        }
+      }
+    ],
+    "pros": "红遍 TikTok 和小红书的中式面馆，大盘鸡拌面和葱油拌面酱香极其浓郁，分量扎实。",
+    "cons": "⚠️ 门口经常排长队，店面窄小，5人以上很难一起坐，更适合错峰 2–4 人去。",
+    "summary": "Soho 顶流中式拌面馆，错开正午 1 点和晚 7 点去更香。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Noodle+Inn+Soho+4-6+Old+Compton+Street+W1D+4TA+London",
+      "reviews": "https://www.google.com/search?q=Noodle+Inn+Soho+4-6+Old+Compton+Street+W1D+4TA+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Noodle+Inn+%28Soho%29+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://noodleinn.com/soho/"
+    }
+  },
+  {
+    "id": "r38",
+    "name": "Caravan King's Cross",
+    "nameZh": "Caravan 谷仓工业风全日餐厅",
+    "zone": "kings_cross",
+    "area": "King's Cross · Granary Sq",
+    "transportText": "距 UCL 步行 17 min / 地铁1站",
+    "cuisine": "western",
+    "cuisineLabel": "西式·创意融合共享餐",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "healthy"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "香草洋葱玉米面包配煎蛋与牛油果（早午餐）",
+        "price": 15,
+        "main": true
+      },
+      {
+        "name": "香料番茄鹰嘴豆烤蛋（早午餐）",
+        "price": 14,
+        "main": true
+      },
+      {
+        "name": "西班牙香肠土豆配水波蛋（早午餐）",
+        "price": 16.5,
+        "main": true
+      }
+    ],
+    "pros": "中央圣马丁旁巨大红砖谷仓空间，6–8 人大长桌随到随坐，菜单融合亚洲香料与西式烘焙，咖啡极好喝。",
+    "cons": "空间高挑人多时回音偏热闹，部分创意融合菜分量适中。",
+    "summary": "适合早课后 Brunch 或下午没课五六个人边吃边聊的宽敞大本营。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Caravan+Kings+Cross+1+Granary+Square+London",
+      "reviews": "https://www.google.com/search?q=Caravan+Kings+Cross+1+Granary+Square+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Caravan+King%27s+Cross+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://caravanandco.com/pages/kings-cross-menu"
+    },
+    "menuEvidence": {
+      "source": "https://caravanandco.com/pages/kings-cross-menu",
+      "checked": "2026-11-27",
+      "scope": "早餐 / 早午餐标价"
+    }
+  },
+  {
+    "id": "r39",
+    "name": "Busaba Soho",
+    "nameZh": "Busaba 曼谷泰餐（Soho）",
+    "zone": "chinatown_soho",
+    "area": "Soho · 106–110 Wardour Street",
+    "transportText": "Tottenham Court Road / Piccadilly Circus",
+    "cuisine": "southeast_asian",
+    "cuisineLabel": "东南亚·泰餐",
+    "rating": 4.4,
+    "googleRating": 4.4,
+    "seatGroup5to6": "easy",
+    "cashOnly": false,
+    "queueLevel": "low",
+    "moodTags": [
+      "noodles",
+      "rice_curry",
+      "hot_soup"
+    ],
+    "dietary": {
+      "hasNonSpicy": true,
+      "hasSeafoodFree": true,
+      "hasBeefFree": true,
+      "halalOrPorkFree": true,
+      "vegetarianFriendly": true
+    },
+    "signatureDishes": [
+      {
+        "name": "泰式炒鱿鱼 · Thai Calamari",
+        "price": 10.9,
+        "photo": {
+          "url": "https://www.busaba.com/wp-content/uploads/2018/06/busaba-soho-thai-calamari-meal-768x768.jpg",
+          "source": "https://www.busaba.com/locations/busaba-soho"
+        }
+      },
+      {
+        "name": "经典泰式炒河粉 · Classic Pad Thai",
+        "price": 18,
+        "main": true
+      },
+      {
+        "name": "马萨曼羊肉咖喱 · Lamb Mussamann",
+        "price": 19,
+        "main": true
+      }
+    ],
+    "pros": "在 Soho 的 Busaba 首店，可点经典泰式炒河粉和泰式鱿鱼。",
+    "cons": "聚餐可先从官网查看订位和当日菜单。",
+    "summary": "Wardour Street 的曼谷风味泰餐，适合和朋友分着点。",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=Busaba+Soho+106-110+Wardour+Street+W1F+0TR+London",
+      "reviews": "https://www.google.com/search?q=Busaba+Soho+106-110+Wardour+Street+W1F+0TR+London+menu+reviews",
+      "xiaohongshu": "https://www.google.com/search?q=site%3Axiaohongshu.com%2Fexplore+Busaba+Soho+London+%E4%BC%A6%E6%95%A6",
+      "menu": "https://www.busaba.com/locations/busaba-soho"
+    },
+    "menuEvidence": {
+      "source": "https://www.busaba.com/wp-content/uploads/2026/10/busaba-a-la-carte-menu.pdf",
+      "checked": "2026-11-27",
+      "service": {
+        "label": "可选 12.5%",
+        "pct": 12.5
+      }
+    }
+  }
+]
