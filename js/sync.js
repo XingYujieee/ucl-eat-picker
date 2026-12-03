@@ -34,6 +34,7 @@
     }
 
     async applyCloudAction(action, roomCode, payload) {
+      const startedAt = performance.now();
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
       try {
@@ -45,6 +46,12 @@
         });
         const data = await response.json().catch(() => null);
         if (!response.ok || !data) throw new Error(data?.error || "房间暂时无法连接，请重试。");
+        const drawAt = Date.parse(data.result?.drawAt);
+        const serverTime = Date.parse(data.serverTime);
+        if (Number.isFinite(drawAt) && Number.isFinite(serverTime)) {
+          // 把服务器时刻映射到本机单调时钟，避免手机时间设置影响开奖。
+          data.localDrawAt = (startedAt + performance.now()) / 2 + drawAt - serverTime;
+        }
         return data;
       } catch (error) {
         if (controller.signal.aborted) throw new Error("连接超时，选择已保留，请再试一次。");
@@ -130,6 +137,11 @@
           if (this.onRoomUpdate === callback) callback(room);
           lastRefresh = Date.now();
         } catch (error) {
+          // 被房主移出或房间过期后，服务器不再承认这个成员：通知页面回到首页。
+          if (/尚未加入|没有该成员/.test(error.message) && this.onRoomUpdate === callback) {
+            callback({ room_code: roomCode, removed: true });
+            return;
+          }
           console.warn("房间暂时无法同步:", error.message);
         } finally {
           refreshing = false;
@@ -164,8 +176,8 @@
       if (typeof WebSocket !== "undefined") connect();
       this.pollTimer = setInterval(() => {
         if (typeof WebSocket !== "undefined") connect();
-        if (!ready || Date.now() - lastRefresh > 12000) void refresh();
-      }, 2000);
+        if (!ready || Date.now() - lastRefresh > 20000) void refresh();
+      }, 3000);
     }
 
     unsubscribe() {

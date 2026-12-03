@@ -1,0 +1,148 @@
+
+/* ---------- 新手引导：聚光灯 + 签箱讲解窗口 ---------- */
+.guide-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  animation: guide-fade .2s ease both;
+}
+.guide-layer.is-leaving { animation: guide-fade .2s ease reverse both; }
+.guide-spot {
+  position: fixed;
+  border: 3px dashed #FFE45C;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(17, 17, 17, .58);
+  pointer-events: none;
+  transition: top .38s cubic-bezier(.34, 1.56, .64, 1), left .38s cubic-bezier(.34, 1.56, .64, 1),
+    width .38s cubic-bezier(.34, 1.56, .64, 1), height .38s cubic-bezier(.34, 1.56, .64, 1);
+}
+.guide-spot.is-empty { border-color: transparent; }
+.guide-bubble {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  color: var(--ink, #111);
+  border: 3px solid #111;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 #111;
+  overflow: hidden;
+  transition: top .38s cubic-bezier(.34, 1.56, .64, 1);
+}
+.guide-bubble.is-pop { animation: guide-pop .42s cubic-bezier(.34, 1.56, .64, 1) both; }
+.guide-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  background: #7A4DFF;
+  color: #FFFFFF;
+  border-bottom: 3px solid #111;
+  font: 800 12.5px/1.4 "Baloo 2", system-ui, sans-serif;
+}
+.guide-titlebar span { flex: 1; }
+.guide-x {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid #111;
+  border-radius: 4px;
+  background: #FF4FA3;
+  color: #FFFFFF;
+  font: 800 15px/1 "Baloo 2", system-ui, sans-serif;
+  cursor: pointer;
+}
+.guide-body { display: flex; gap: 12px; padding: 14px 14px 6px; align-items: flex-start; }
+.guide-mascot { flex: none; animation: guide-bob 2.4s ease-in-out infinite; }
+.guide-copy h2 { margin: 0 0 4px; font: 20px/1.2 "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; }
+.guide-copy p { margin: 0; font: 400 14px/1.6 "Noto Sans SC", system-ui, sans-serif; }
+.guide-foot { display: flex; align-items: center; gap: 8px; padding: 8px 14px 14px; }
+.guide-dots { flex: 1; display: flex; gap: 5px; }
+.guide-dots i { width: 8px; height: 8px; border: 2px solid #111; border-radius: 2px; background: #FFFFFF; }
+.guide-dots i.on { background: #FF4FA3; width: 18px; }
+.guide-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 3px solid #111;
+  border-radius: 6px;
+  background: #FFE45C;
+  color: #111;
+  box-shadow: 3px 3px 0 #111;
+  font: 17px "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.guide-btn.ghost { background: #FFFFFF; box-shadow: none; border-color: transparent; text-decoration: underline; padding: 0 8px; }
+.guide-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #111; }
+.guide-btn:focus-visible, .guide-x:focus-visible { outline: 3px solid #7A4DFF; outline-offset: 2px; }
+body.guide-open { overscroll-behavior: none; }
+
+.guide-tip {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  max-width: 400px;
+  margin: 0 auto;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  background: #FFE45C;
+  border: 3px solid #111;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #111;
+  transform: rotate(-1deg);
+  animation: guide-pop .42s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.guide-tip.is-leaving { animation: guide-fade .2s ease reverse both; }
+.guide-tip .guide-mascot svg { width: 42px; height: auto; }
+.guide-tip p { flex: 1; margin: 0; font: 400 13px/1.5 "Noto Sans SC", system-ui, sans-serif; }
+.guide-tip b { display: block; font: 16px "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; }
+
+.topbar-help {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  border: 2.5px solid #111;
+  border-radius: 6px;
+  background: #FFFFFF;
+  box-shadow: 3px 3px 0 #111;
+  font: 800 18px/1 "Baloo 2", system-ui, sans-serif;
+  color: #111;
+  cursor: pointer;
+}
+.topbar-help:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #111; }
+
+@keyframes guide-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes guide-pop { from { transform: translateY(14px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes guide-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .guide-layer, .guide-layer.is-leaving, .guide-bubble.is-pop, .guide-tip, .guide-mascot { animation: none; }
+  .guide-spot, .guide-bubble { transition: none; }
+}
+
+/* 首页「新手引导」入口 */
+.hero-guide-btn {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+  background: #B8F2E6;
+  border: 2.5px solid #111111;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #111111;
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.hero-guide-btn:hover { transform: rotate(-1deg) translate(-1px, -1px); box-shadow: 4px 4px 0 #111111; }
+.hero-guide-btn:active { transform: rotate(-1deg) translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
+.hero-guide-btn:focus-visible { outline: 3px solid #7A4DFF; outline-offset: 2px; }

@@ -1,0 +1,774 @@
+{
+ "source": "Google Maps",
+ "checkedAt": "2026-11-30",
+ "places": {
+  "r35": {
+   "googleName": "Honest Burgers Warren St",
+   "rating": 4.4,
+   "reviewCount": 2746,
+   "status": "open"
+  },
+  "ucl-fhrs-425601": {
+   "googleName": "Wasabi Sushi & Bento",
+   "rating": 4.1,
+   "reviewCount": 882,
+   "status": "open"
+  },
+  "ucl-fhrs-1813680": {
+   "googleName": "SushiDog Warren Street",
+   "rating": 4.7,
+   "reviewCount": 300,
+   "status": "open"
+  },
+  "ucl-fhrs-425659": {
+   "googleName": "itsu - Tottenham Court Road",
+   "rating": 4.5,
+   "reviewCount": 571,
+   "status": "open"
+  },
+  "ucl-fhrs-1960267": {
+   "googleName": "Yun",
+   "rating": 4.6,
+   "reviewCount": 20,
+   "status": "open"
+  },
+  "ucl-fhrs-1398335": {
+   "googleName": "B Bagel Tottenham Court Road",
+   "rating": 4.8,
+   "reviewCount": 2578,
+   "status": "open"
+  },
+  "ucl-fhrs-1746387": {
+   "googleName": "Pastino",
+   "rating": 4.4,
+   "reviewCount": 638,
+   "status": "open"
+  },
+  "ucl-fhrs-1726428": {
+   "googleName": "Guilin Ramen House",
+   "rating": 4.8,
+   "reviewCount": 865,
+   "status": "open"
+  },
+  "ucl-fhrs-939496": {
+   "googleName": "Bento-ya",
+   "rating": 4.8,
+   "reviewCount": 380,
+   "status": "open"
+  },
+  "ucl-fhrs-426445": {
+   "googleName": "Agra",
+   "rating": 4.4,
+   "reviewCount": 527,
+   "status": "open"
+  },
+  "ucl-fhrs-1784220": {
+   "googleName": "Diwana Bhel Poori House",
+   "rating": 4.4,
+   "reviewCount": 3980,
+   "status": "open"
+  },
+  "ucl-fhrs-1860513": {
+   "googleName": "Masala King",
+   "rating": 4.6,
+   "reviewCount": 1459,
+   "status": "open"
+  },
+  "ucl-fhrs-1824246": {
+   "googleName": "Shah Tandoori",
+   "rating": 4.7,
+   "reviewCount": 2377,
+   "status": "open"
+  },
+  "ucl-fhrs-1045548": {
+   "googleName": "The Refinery Regent's Place",
+   "rating": 4,
+   "reviewCount": 639,
+   "status": "open"
+  },
+  "ucl-fhrs-1934380": {
+   "googleName": "Simple Health Kitchen",
+   "rating": 4.2,
+   "reviewCount": 414,
+   "status": "open"
+  },
+  "ucl-fhrs-1838100": {
+   "googleName": "Chutneys",
+   "rating": 4.5,
+   "reviewCount": 1843,
+   "status": "open"
+  },
+  "ucl-fhrs-1934409": {
+   "googleName": "Beany Green - Regent's Place",
+   "rating": 4.5,
+   "reviewCount": 121,
+   "status": "open"
+  },
+  "ucl-fhrs-947353": {
+   "googleName": "Hiba Fitzrovia",
+   "rating": 4.7,
+   "reviewCount": 2602,
+   "status": "open"
+  },
+  "ucl-fhrs-1534813": {
+   "googleName": "PaStation London",
+   "rating": 4.7,
+   "reviewCount": 10568,
+   "status": "open"
+  },
+  "ucl-fhrs-423978": {
+   "googleName": "Gigs Fish and Chips",
+   "rating": 4.5,
+   "reviewCount": 1594,
+   "status": "open"
+  },
+  "ucl-fhrs-426057": {
+   "googleName": "Bang Bang Vietnamese",
+   "rating": 4.3,
+   "reviewCount": 1140,
+   "status": "open"
+  },
+  "ucl-fhrs-1873734": {
+   "googleName": "74 Charlotte Street by Ben Murphy",
+   "rating": 4.9,
+   "reviewCount": 151,
+   "status": "open"
+  },
+  "ucl-fhrs-1899855": {
+   "googleName": "Brunch and Crunch",
+   "rating": 4.7,
+   "reviewCount": 533,
+   "status": "open"
+  },
+  "ucl-fhrs-1029693": {
+   "googleName": "Noizé",
+   "rating": 4.8,
+   "reviewCount": 438,
+   "status": "open"
+  },
+  "ucl-fhrs-1705843": {
+   "googleName": "Chipotle Mexican Grill",
+   "rating": 4.4,
+   "reviewCount": 617,
+   "status": "open"
+  },
+  "ucl-fhrs-1132683": {
+   "googleName": "Kazu",
+   "rating": 4.2,
+   "reviewCount": 524,
+   "status": "open"
+  },
+  "ucl-fhrs-1420413": {
+   "googleName": "Efes Restaurant & Bar",
+   "rating": 4.6,
+   "reviewCount": 1723,
+   "status": "open"
+  },
+  "ucl-fhrs-1489111": {
+   "googleName": "Catalina's",
+   "rating": 4.6,
+   "reviewCount": 286,
+   "status": "open"
+  },
+  "ucl-fhrs-426085": {
+   "googleName": "Brazilian Gourmet",
+   "rating": 4.4,
+   "reviewCount": 945,
+   "status": "open"
+  },
+  "ucl-fhrs-1708606": {
+   "googleName": "Pizza Pilgrims Euston",
+   "rating": 4.9,
+   "reviewCount": 3517,
+   "status": "open"
+  },
+  "ucl-fhrs-1063491": {
+   "googleName": "Passyunk Avenue (Fitzrovia)",
+   "rating": 4.6,
+   "reviewCount": 1868,
+   "status": "temporarily_closed"
+  },
+  "ucl-fhrs-1884374": {
+   "googleName": "Masakali London",
+   "rating": 4.5,
+   "reviewCount": 583,
+   "status": "open"
+  },
+  "ucl-fhrs-1803431": {
+   "googleName": "Agrodolce London",
+   "rating": 4.8,
+   "reviewCount": 1261,
+   "status": "open"
+  },
+  "ucl-fhrs-1803468": {
+   "googleName": "3Gorges London",
+   "rating": 4.6,
+   "reviewCount": 168,
+   "status": "open"
+  },
+  "ucl-fhrs-425193": {
+   "googleName": "Café Deco",
+   "rating": 4.3,
+   "reviewCount": 357,
+   "status": "open"
+  },
+  "ucl-fhrs-1214117": {
+   "googleName": "Ippudo Goodge Street",
+   "rating": 4.4,
+   "reviewCount": 461,
+   "status": "open"
+  },
+  "ucl-fhrs-1628385": {
+   "googleName": "Pentole&Padelle",
+   "rating": 4.8,
+   "reviewCount": 818,
+   "status": "open"
+  },
+  "ucl-fhrs-1676117": {
+   "googleName": "Rudy's Pizza Napoletana - Tottenham Court Road",
+   "rating": 4.8,
+   "reviewCount": 1877,
+   "status": "open"
+  },
+  "ucl-fhrs-1688808": {
+   "googleName": "Hanasaki Japanese Restaurant",
+   "rating": 4.8,
+   "reviewCount": 337,
+   "status": "open"
+  },
+  "ucl-fhrs-1759042": {
+   "googleName": "Teo HotPot 贰捌潮汕火锅",
+   "rating": 4.8,
+   "reviewCount": 886,
+   "status": "open"
+  },
+  "ucl-fhrs-804870": {
+   "googleName": "The Remedy",
+   "rating": 4.6,
+   "reviewCount": 426,
+   "status": "open"
+  },
+  "ucl-fhrs-654328": {
+   "googleName": "Santa Maria Pizzeria Fitzrovia",
+   "rating": 4.6,
+   "reviewCount": 2456,
+   "status": "open"
+  },
+  "r15": {
+   "googleName": "ICCO Pizza - Fitzrovia",
+   "rating": 4.4,
+   "reviewCount": 4807,
+   "status": "open"
+  },
+  "r03": {
+   "googleName": "Roti King",
+   "rating": 4.6,
+   "reviewCount": 8367,
+   "status": "open"
+  },
+  "ucl-fhrs-688207": {
+   "googleName": "Ousia | Charlotte Street 🇬🇷",
+   "rating": 4.3,
+   "reviewCount": 418,
+   "status": "open"
+  },
+  "r02": {
+   "googleName": "Murger Han",
+   "rating": 4.6,
+   "reviewCount": 3045,
+   "status": "open"
+  },
+  "ucl-fhrs-1199709": {
+   "googleName": "Yatri Indian Restaurant",
+   "rating": 4.8,
+   "reviewCount": 2693,
+   "status": "open"
+  },
+  "ucl-fhrs-1608853": {
+   "googleName": "Kinkally",
+   "rating": 4.7,
+   "reviewCount": 1060,
+   "status": "open"
+  },
+  "ucl-fhrs-423669": {
+   "googleName": "Pied a Terre",
+   "rating": 4.3,
+   "reviewCount": 765,
+   "status": "open"
+  },
+  "ucl-fhrs-1251704": {
+   "googleName": "Salt Yard",
+   "rating": 4.6,
+   "reviewCount": 2153,
+   "status": "open"
+  },
+  "ucl-fhrs-1960264": {
+   "googleName": "Luso",
+   "rating": 4.7,
+   "reviewCount": 924,
+   "status": "open"
+  },
+  "ucl-fhrs-1097438": {
+   "googleName": "AL DENTE Goodge Street",
+   "rating": 4.3,
+   "reviewCount": 1305,
+   "status": "open"
+  },
+  "ucl-fhrs-423668": {
+   "googleName": "ROKA Charlotte Street",
+   "rating": 4.4,
+   "reviewCount": 3088,
+   "status": "open"
+  },
+  "ucl-fhrs-1751424": {
+   "googleName": "Fig & Walnut Kitchen",
+   "rating": 4.8,
+   "reviewCount": 809,
+   "status": "open"
+  },
+  "ucl-fhrs-425662": {
+   "googleName": "Lantana Fitzrovia",
+   "rating": 4.6,
+   "reviewCount": 1673,
+   "status": "open"
+  },
+  "ucl-fhrs-877436": {
+   "googleName": "The Ninth",
+   "rating": 4.5,
+   "reviewCount": 1568,
+   "status": "open"
+  },
+  "ucl-fhrs-1350421": {
+   "googleName": "Sohishi sushi & bento",
+   "rating": 4.8,
+   "reviewCount": 198,
+   "status": "open"
+  },
+  "ucl-fhrs-426301": {
+   "googleName": "Via Emilia by Food Roots - Fitzrovia",
+   "rating": 4.8,
+   "reviewCount": 1809,
+   "status": "open"
+  },
+  "ucl-fhrs-413536": {
+   "googleName": "Da Paolo Restaurant",
+   "rating": 4.5,
+   "reviewCount": 1386,
+   "status": "open"
+  },
+  "ucl-fhrs-426139": {
+   "googleName": "Albertini Restaurant",
+   "rating": 4.6,
+   "reviewCount": 1487,
+   "status": "open"
+  },
+  "ucl-fhrs-1813666": {
+   "googleName": "Masala Essence Indian Restaurant",
+   "rating": 4.8,
+   "reviewCount": 1067,
+   "status": "open"
+  },
+  "ucl-fhrs-425517": {
+   "googleName": "Mai Sushi",
+   "rating": 4.4,
+   "reviewCount": 1006,
+   "status": "open"
+  },
+  "ucl-fhrs-1918532": {
+   "googleName": "Eggslut Fitzrovia",
+   "rating": 4.6,
+   "reviewCount": 2732,
+   "status": "open"
+  },
+  "ucl-fhrs-424295": {
+   "googleName": "North Sea Fish Restaurant",
+   "rating": 4.5,
+   "reviewCount": 2941,
+   "status": "open"
+  },
+  "ucl-fhrs-413759": {
+   "googleName": "Conchiglia",
+   "rating": 4.3,
+   "reviewCount": 983,
+   "status": "open"
+  },
+  "ucl-fhrs-1222843": {
+   "googleName": "Norma",
+   "rating": 4.4,
+   "reviewCount": 1338,
+   "status": "open"
+  },
+  "r06": {
+   "googleName": "Farmer J Tottenham Court Road",
+   "rating": 4.4,
+   "reviewCount": 114,
+   "status": "open"
+  },
+  "ucl-fhrs-1631476": {
+   "googleName": "Ramen moto",
+   "rating": 4.5,
+   "reviewCount": 734,
+   "status": "open"
+  },
+  "r11": {
+   "googleName": "Franco Manca Russell Square",
+   "rating": 4.6,
+   "reviewCount": 3980,
+   "status": "open"
+  },
+  "ucl-fhrs-411996": {
+   "googleName": "Bricco e Bacco",
+   "rating": 4.6,
+   "reviewCount": 598,
+   "status": "open"
+  },
+  "ucl-fhrs-2008921": {
+   "googleName": "MOTORINO",
+   "rating": 4.4,
+   "reviewCount": 168,
+   "status": "open"
+  },
+  "ucl-fhrs-910138": {
+   "googleName": "Clipstone",
+   "rating": 4.7,
+   "reviewCount": 887,
+   "status": "open"
+  },
+  "ucl-fhrs-411922": {
+   "googleName": "Demartino",
+   "rating": 4.6,
+   "reviewCount": 820,
+   "status": "open"
+  },
+  "ucl-fhrs-904586": {
+   "googleName": "Honey & Co. Great Portland",
+   "rating": 4.4,
+   "reviewCount": 1202,
+   "status": "open"
+  },
+  "ucl-fhrs-1045904": {
+   "googleName": "Flesh & Buns Oxford Circus",
+   "rating": 4.6,
+   "reviewCount": 2050,
+   "status": "permanently_closed"
+  },
+  "ucl-fhrs-1516071": {
+   "googleName": "Mowgli Street Food Charlotte Street",
+   "rating": 4.4,
+   "reviewCount": 3898,
+   "status": "open"
+  },
+  "ucl-fhrs-1884378": {
+   "googleName": "Hop Vietnamese - Tottenham Court Road",
+   "rating": 4.7,
+   "reviewCount": 394,
+   "status": "open"
+  },
+  "ucl-fhrs-1199174": {
+   "googleName": "Banh Mi Bay",
+   "rating": 4.4,
+   "reviewCount": 251,
+   "status": "open"
+  },
+  "ucl-fhrs-410789": {
+   "googleName": "KIN Cafe",
+   "rating": 4.8,
+   "reviewCount": 4235,
+   "status": "open"
+  },
+  "ucl-fhrs-912397": {
+   "googleName": "Foley's",
+   "rating": 4.5,
+   "reviewCount": 1158,
+   "status": "open"
+  },
+  "ucl-fhrs-1499832": {
+   "googleName": "Broken Eggs",
+   "rating": 4.8,
+   "reviewCount": 728,
+   "status": "open"
+  },
+  "ucl-fhrs-1797986": {
+   "googleName": "Mareida Restaurant Fitzrovia",
+   "rating": 4.7,
+   "reviewCount": 367,
+   "status": "open"
+  },
+  "ucl-fhrs-411162": {
+   "googleName": "Koba",
+   "rating": 4.3,
+   "reviewCount": 1384,
+   "status": "open"
+  },
+  "ucl-fhrs-1582103": {
+   "googleName": "Riding House Bloomsbury",
+   "rating": 4.6,
+   "reviewCount": 1394,
+   "status": "open"
+  },
+  "r12": {
+   "googleName": "Nando's The Brunswick",
+   "rating": 4.2,
+   "reviewCount": 1495,
+   "status": "open"
+  },
+  "r04": {
+   "googleName": "Hare & Tortoise Bloomsbury",
+   "rating": 4.2,
+   "reviewCount": 1685,
+   "status": "open"
+  },
+  "ucl-fhrs-1241734": {
+   "googleName": "Nostimo Mediterranean Gastronomy",
+   "rating": 4.7,
+   "reviewCount": 1334,
+   "status": "open"
+  },
+  "ucl-fhrs-1206188": {
+   "googleName": "Slim Chickens",
+   "rating": 4.3,
+   "reviewCount": 1638,
+   "status": "open"
+  },
+  "ucl-fhrs-1214662": {
+   "googleName": "Akoko",
+   "rating": 4.8,
+   "reviewCount": 1037,
+   "status": "open"
+  },
+  "ucl-fhrs-815469": {
+   "googleName": "LIMA Peruvian Restaurant Fitzrovia",
+   "rating": 4.5,
+   "reviewCount": 1499,
+   "status": "open"
+  },
+  "ucl-fhrs-413758": {
+   "googleName": "Sergio's 🇮🇹",
+   "rating": 4.4,
+   "reviewCount": 1364,
+   "status": "open"
+  },
+  "ucl-fhrs-1960300": {
+   "googleName": "Bancone Russell Square",
+   "rating": 4.8,
+   "reviewCount": 119,
+   "status": "open"
+  },
+  "ucl-fhrs-1768446": {
+   "googleName": "The Salad Project - Tottenham Court Road",
+   "rating": 4.7,
+   "reviewCount": 459,
+   "status": "open"
+  },
+  "ucl-fhrs-988464": {
+   "googleName": "Sushi Atelier 🇯🇵🍣",
+   "rating": 4.6,
+   "reviewCount": 1165,
+   "status": "open"
+  },
+  "ucl-fhrs-1247016": {
+   "googleName": "Circolo Popolare",
+   "rating": 4.8,
+   "reviewCount": 44057,
+   "status": "open"
+  },
+  "r01": {
+   "googleName": "Master Wei Xi'An",
+   "rating": 4.5,
+   "reviewCount": 1923,
+   "status": "open"
+  },
+  "ucl-fhrs-1886368": {
+   "googleName": "Pahli Hill Bandra Bhai (Oxford Circus) Mortimer Street",
+   "rating": 4.5,
+   "reviewCount": 1037,
+   "status": "open"
+  },
+  "ucl-fhrs-1798584": {
+   "googleName": "Shanghai Family",
+   "rating": 4.6,
+   "reviewCount": 1618,
+   "status": "open"
+  },
+  "r13": {
+   "googleName": "Ippudo Central Saint Giles",
+   "rating": 4.4,
+   "reviewCount": 2558,
+   "status": "open"
+  },
+  "r14": {
+   "googleName": "Kanada-Ya 金田家",
+   "rating": 4.6,
+   "reviewCount": 5844,
+   "status": "open"
+  },
+  "r05": {
+   "googleName": "Chillicool",
+   "rating": 4.1,
+   "reviewCount": 931,
+   "status": "permanently_closed"
+  },
+  "r07": {
+   "googleName": "Busaba Bloomsbury",
+   "rating": 4.2,
+   "reviewCount": 1955,
+   "status": "permanently_closed"
+  },
+  "r08": {
+   "googleName": null,
+   "rating": null,
+   "reviewCount": null,
+   "status": "not_found"
+  },
+  "r09": {
+   "googleName": "Eat Tokyo",
+   "rating": 4.3,
+   "reviewCount": 2460,
+   "status": "open"
+  },
+  "r10": {
+   "googleName": "Bibimbap Charlotte Street",
+   "rating": 4.3,
+   "reviewCount": 597,
+   "status": "permanently_closed"
+  },
+  "r16": {
+   "googleName": "Ciao Bella Restaurant",
+   "rating": 4.4,
+   "reviewCount": 3210,
+   "status": "open"
+  },
+  "r17": {
+   "googleName": "Shake Shack Tottenham Court Road",
+   "rating": 4.1,
+   "reviewCount": 4837,
+   "status": "open"
+  },
+  "r18": {
+   "googleName": "Marugame Udon / St. Christopher's Place",
+   "rating": 4.7,
+   "reviewCount": 1679,
+   "status": "permanently_closed"
+  },
+  "r19": {
+   "googleName": "Four Seasons (Chinatown - Gerrard Street)",
+   "rating": 3.8,
+   "reviewCount": 1810,
+   "status": "open"
+  },
+  "r20": {
+   "googleName": "Gold Mine",
+   "rating": 4.3,
+   "reviewCount": 1525,
+   "status": "open"
+  },
+  "r21": {
+   "googleName": "C & R Cafe Restaurant",
+   "rating": 4.2,
+   "reviewCount": 2207,
+   "status": "open"
+  },
+  "r22": {
+   "googleName": "Wong Kei",
+   "rating": 3.5,
+   "reviewCount": 4422,
+   "status": "open"
+  },
+  "r23": {
+   "googleName": "Lanzhou Lamian Noodle Bar",
+   "rating": 4.2,
+   "reviewCount": 3181,
+   "status": "open"
+  },
+  "r24": {
+   "googleName": null,
+   "rating": null,
+   "reviewCount": null,
+   "status": "not_found"
+  },
+  "r25": {
+   "googleName": "YORI Piccadilly Circus Korean BBQ",
+   "rating": 4.5,
+   "reviewCount": 5612,
+   "status": "open"
+  },
+  "r26": {
+   "googleName": "Pastaio Pasta Restaurant Carnaby",
+   "rating": 4.3,
+   "reviewCount": 2725,
+   "status": "open"
+  },
+  "r27": {
+   "googleName": "Koya Soho",
+   "rating": 4.4,
+   "reviewCount": 2962,
+   "status": "open"
+  },
+  "r28": {
+   "googleName": "Cafe TPT",
+   "rating": 4,
+   "reviewCount": 1388,
+   "status": "permanently_closed"
+  },
+  "r29": {
+   "googleName": "Dishoom King's Cross",
+   "rating": 4.8,
+   "reviewCount": 20439,
+   "status": "open"
+  },
+  "r30": {
+   "googleName": "Kimchee Restaurant & Bar",
+   "rating": 4.6,
+   "reviewCount": 8039,
+   "status": "open"
+  },
+  "r31": {
+   "googleName": "Dim Sum Duck King’s Cross Road",
+   "rating": 4.1,
+   "reviewCount": 1943,
+   "status": "open"
+  },
+  "r32": {
+   "googleName": "BAO Kings Cross",
+   "rating": 4.4,
+   "reviewCount": 2211,
+   "status": "open"
+  },
+  "r33": {
+   "googleName": "Lina Stores Italian Restaurant & Deli King's Cross",
+   "rating": 4.7,
+   "reviewCount": 4246,
+   "status": "open"
+  },
+  "r34": {
+   "googleName": "El Pastor King's Cross",
+   "rating": 4.4,
+   "reviewCount": 4089,
+   "status": "open"
+  },
+  "r36": {
+   "googleName": "Taro",
+   "rating": 4.3,
+   "reviewCount": 3060,
+   "status": "open"
+  },
+  "r37": {
+   "googleName": "Noodle Inn Soho",
+   "rating": 4.2,
+   "reviewCount": 2193,
+   "status": "open"
+  },
+  "r38": {
+   "googleName": "Caravan King's Cross",
+   "rating": 4.6,
+   "reviewCount": 6442,
+   "status": "open"
+  },
+  "r39": {
+   "googleName": "Busaba Soho",
+   "rating": 4.4,
+   "reviewCount": 4421,
+   "status": "open"
+  }
+ }
+}

@@ -18,7 +18,11 @@ create table if not exists public.eat_rooms (
 
 alter table public.eat_rooms
   add column if not exists participant_keys jsonb not null default '{}'::jsonb,
-  add column if not exists revision integer not null default 0;
+  add column if not exists revision integer not null default 0,
+  add column if not exists ballot_receipts jsonb not null default '{}'::jsonb,
+  add column if not exists member_order jsonb not null default '[]'::jsonb;
+
+create index if not exists eat_rooms_updated_at_idx on public.eat_rooms (updated_at);
 
 alter table public.eat_rooms enable row level security;
 revoke all on public.eat_rooms from public, anon, authenticated;
@@ -29,11 +33,35 @@ drop policy if exists "Allow public update eat_rooms" on public.eat_rooms;
 create table if not exists public.eat_room_api_settings (
   singleton boolean primary key default true check (singleton),
   proxy_token_sha256 text not null,
-  require_proxy boolean not null default false
+  require_proxy boolean not null default true
 );
 
+alter table public.eat_room_api_settings alter column require_proxy set default true;
 alter table public.eat_room_api_settings enable row level security;
 revoke all on public.eat_room_api_settings from public, anon, authenticated;
+
+-- 建房限流：Worker 用 IP 的 HMAC 摘要标识请求方，每分钟最多建 6 个房间。
+create table if not exists public.eat_room_attempts (
+  requester text not null,
+  minute timestamptz not null,
+  attempts integer not null default 1,
+  primary key (requester, minute)
+);
+alter table public.eat_room_attempts enable row level security;
+revoke all on public.eat_room_attempts from public, anon, authenticated;
+
+-- 清理 30 天没动过的房间和一天前的限流计数。房间 7 天后就读不到了，这里只是回收空间。
+create or replace function public.eat_cleanup()
+returns void
+language sql
+volatile
+set search_path = ''
+as $$
+  delete from public.eat_rooms where updated_at < now() - interval '30 days';
+  delete from public.eat_room_attempts where minute < now() - interval '1 day';
+$$;
+
+revoke execute on function public.eat_cleanup() from public, anon, authenticated;
 
 create or replace function public.eat_draw(pool text[])
 returns jsonb
@@ -73,15 +101,16 @@ as $$
   with counts as (
     select c.id, c.position,
       count(*) filter (where v.ballot ->> c.id = 'like') as likes,
+      count(*) filter (where v.ballot ->> c.id = 'meh') as mehs,
       count(*) filter (where v.ballot ->> c.id = 'pass') as passes
     from jsonb_array_elements_text(candidates) with ordinality as c(id, position)
     cross join jsonb_each(ballots) as v(id, ballot)
     group by c.id, c.position
   ), results as (
     select jsonb_agg(jsonb_build_object('id', id, 'likeCount', likes,
-      'passCount', passes) order by position) as stats,
-      array_agg(id order by position) filter (where passes = 0 and likes > 0) as survivors,
-      (array_agg(id order by passes, likes desc, position))[1] as compromise
+      'mehCount', mehs, 'passCount', passes) order by position) as stats,
+      array_agg(id order by position) filter (where passes = 0 and likes + mehs > 0) as survivors,
+      (array_agg(id order by passes, likes desc, mehs desc, position))[1] as compromise
     from counts
   ), drawn as materialized (
     select *, public.eat_draw(survivors) as draw from results
@@ -101,6 +130,64 @@ $$;
 
 revoke execute on function public.eat_result(jsonb, jsonb) from public, anon, authenticated;
 
+create or replace function public.eat_second_result(candidates jsonb, ballots jsonb)
+returns jsonb
+language sql
+volatile
+set search_path = ''
+as $$
+  with counts as (
+    select c.id, c.position,
+      count(*) filter (where v.ballot ->> c.id = 'like') as likes,
+      count(*) filter (where v.ballot ->> c.id = 'pass') as passes
+    from jsonb_array_elements_text(candidates) with ordinality as c(id, position)
+    cross join jsonb_each(ballots) as v(id, ballot)
+    group by c.id, c.position
+  ), tickets as (
+    -- 每人每保留一家，就往箱里放一张签：保留 k 次的餐厅有 k 张签。
+    -- 跳过即否决：只要有人跳过，这家直接出局，不进签池。
+    select array_agg(c.id order by c.position, n) as ids
+    from counts as c cross join generate_series(1, c.likes::int) as n
+    where c.passes = 0
+  ), ready as (
+    select jsonb_agg(jsonb_build_object('id', id, 'likeCount', likes,
+      'mehCount', 0, 'passCount', passes) order by position) as stats,
+      array_agg(id order by position) filter (where likes > 0 and passes = 0) as kept,
+      (select ids from tickets) as ticket_ids
+    from counts
+  ), drawn as materialized (
+    select *, public.eat_draw(ticket_ids) as draw from ready
+  )
+  select jsonb_build_object(
+    'mode', case when kept is null then 'nothing_kept'
+      when cardinality(kept) = 1 then 'kept_single' else 'kept_tickets' end,
+    'winnerId', coalesce(draw ->> 'winnerId', kept[1]),
+    'survivorIds', coalesce(to_jsonb(kept), '[]'::jsonb),
+    'ticketIds', coalesce(to_jsonb(ticket_ids), '[]'::jsonb),
+    'stats', coalesce(stats, '[]'::jsonb),
+    'voterCount', (select count(*) from jsonb_object_keys(ballots))
+  ) || case when draw is null or cardinality(kept) = 1 then '{}'::jsonb else jsonb_build_object('draw', draw) end
+  from drawn
+$$;
+
+revoke execute on function public.eat_second_result(jsonb, jsonb) from public, anon, authenticated;
+
+create or replace function public.eat_submission_summary(ballots jsonb, receipts jsonb, likes_only boolean)
+returns jsonb
+language sql
+stable
+set search_path = ''
+as $$
+  select coalesce(jsonb_object_agg(v.id, jsonb_build_object(
+      'serial', coalesce(receipts -> v.id, '0'::jsonb),
+      'count', (select count(*) from jsonb_each_text(v.ballot) as choices(id, value)
+        where value = 'like' or (not likes_only and value = 'meh'))
+    )), '{}'::jsonb)
+    from jsonb_each(ballots) as v(id, ballot)
+$$;
+
+revoke execute on function public.eat_submission_summary(jsonb, jsonb, boolean) from public, anon, authenticated;
+
 create or replace function public.eat_advance(current_room public.eat_rooms)
 returns public.eat_rooms
 language plpgsql
@@ -108,38 +195,46 @@ volatile
 set search_path = ''
 as $$
 declare
-  top_ids text[];
-  tally jsonb;
-  draw jsonb;
+  shortlist jsonb;
 begin
-  if current_room.status = 'final_voting' then
-    with totals as (
-      select c.id, c.position, count(*) filter (where v.ballot ->> 'choice' = c.id) as likes
+  if current_room.status = 'second_screening' then
+    current_room.result := public.eat_second_result(current_room.candidate_ids, current_room.votes);
+  elsif current_room.filters ->> 'selectionPolicy' = 'two_rounds' then
+    select jsonb_agg(c.id order by c.position) into shortlist
       from jsonb_array_elements_text(current_room.candidate_ids) with ordinality as c(id, position)
-      cross join jsonb_each(current_room.votes) as v(id, ballot)
-      group by c.id, c.position
-    )
-    select array_agg(id order by position) filter (where likes = (select max(likes) from totals)),
-      jsonb_agg(jsonb_build_object('id', id, 'likeCount', likes) order by likes desc, position)
-    into top_ids, tally from totals;
-    draw := public.eat_draw(top_ids);
-    current_room.result := jsonb_build_object(
-      'mode', case cardinality(top_ids) when 1 then 'favorite' else 'favorite_tie' end,
-      'winnerId', coalesce(draw ->> 'winnerId', top_ids[1]),
-      'survivorIds', to_jsonb(top_ids), 'stats', tally
-    ) || case when draw is null then '{}'::jsonb else jsonb_build_object('draw', draw) end;
-  else
-    current_room.result := public.eat_result(current_room.candidate_ids, current_room.votes);
-    if current_room.status = 'screening' and jsonb_array_length(current_room.result -> 'survivorIds') > 1 then
-      current_room.status := 'final_voting';
-      current_room.round := current_room.round + 1;
-      current_room.candidate_ids := current_room.result -> 'survivorIds';
-      current_room.votes := '{}'::jsonb;
-      current_room.result := null;
+      where exists (select from jsonb_each(current_room.votes) as v(id, ballot)
+        where v.ballot ->> c.id = 'like')
+      -- 跳过即否决：第一轮有人跳过的店进不了公共箱（只在这一局内有效，新开一局不受影响）。
+      and not exists (select from jsonb_each(current_room.votes) as v(id, ballot)
+        where v.ballot ->> c.id = 'pass');
+    if shortlist is not null and (select count(*) from jsonb_object_keys(current_room.participants)) = 1 then
+      -- 房间里只有一个人：第一轮选完就直接按选中的店抽签，不再自己筛第二遍。
+      current_room.candidate_ids := shortlist;
+      current_room.result := public.eat_second_result(shortlist, current_room.votes)
+        || jsonb_build_object('solo', true);
+      current_room.status := 'revealed';
       return current_room;
     end if;
+    if shortlist is not null then
+      current_room.status := 'second_screening';
+      current_room.round := current_room.round + 1;
+      current_room.result := jsonb_build_object('mode', 'shared_box', 'firstSubmissions',
+        public.eat_submission_summary(current_room.votes, current_room.ballot_receipts, true));
+      current_room.candidate_ids := shortlist;
+      current_room.votes := '{}'::jsonb;
+      current_room.ballot_receipts := '{}'::jsonb;
+      return current_room;
+    end if;
+    current_room.result := jsonb_build_object('mode', 'empty_shared_box',
+      'winnerId', null, 'survivorIds', '[]'::jsonb, 'stats', '[]'::jsonb);
+  else
+    current_room.result := public.eat_result(current_room.candidate_ids, current_room.votes);
   end if;
   current_room.status := 'revealed';
+  if current_room.result ->> 'winnerId' is not null
+    and (select count(*) from jsonb_object_keys(current_room.participants)) > 1 then
+    current_room.result := current_room.result || jsonb_build_object('drawAt', clock_timestamp() + interval '2.5 seconds');
+  end if;
   return current_room;
 end
 $$;
@@ -159,9 +254,16 @@ declare
   actor_key text;
   member jsonb;
   response_votes jsonb;
+  response_submissions jsonb;
+  response_result jsonb;
+  response_time timestamptz;
+  previous_ballot jsonb;
   required_token_hash text;
   request_token text;
   target int;
+  quick_pick boolean;
+  kicked text;
+  attempt_count int;
 begin
   select proxy_token_sha256 into required_token_hash
     from public.eat_room_api_settings where singleton and require_proxy;
@@ -199,9 +301,10 @@ begin
         select jsonb_object_agg(feature, score)
         from jsonb_each(case when jsonb_typeof(p_data -> 'taste') = 'object'
           then p_data -> 'taste' else '{}'::jsonb end) as features(feature, score)
-        where feature in ('cuisine_noodles', 'cuisine_chinese_stirfry', 'cuisine_japanese', 'cuisine_korean',
-          'cuisine_southeast_asian', 'cuisine_western', 'noodles', 'fast_serve', 'hot_soup', 'rice_curry',
-          'spicy', 'healthy')
+        where (feature in ('cuisine_noodles', 'cuisine_chinese_stirfry', 'cuisine_japanese', 'cuisine_korean',
+          'cuisine_southeast_asian', 'cuisine_western', 'cuisine_south_asian', 'cuisine_mediterranean',
+          'cuisine_latin', 'cuisine_african', 'noodles', 'fast_serve', 'hot_soup', 'rice_curry',
+          'spicy', 'healthy') or feature ~ '^dish_[a-z_]{2,40}$')
           and jsonb_typeof(score) = 'number' and score between '-16'::jsonb and '16'::jsonb
       ), '{}'::jsonb)
     );
@@ -211,9 +314,21 @@ begin
     if jsonb_typeof(p_data -> 'filters') is distinct from 'object' then
       raise exception '房间筛选条件格式不正确';
     end if;
-    insert into public.eat_rooms (room_code, host_id, filters, participants, participant_keys)
+    if p_data ->> 'room_requester' ~ '^[a-f0-9]{64}$' then
+      insert into public.eat_room_attempts as counters (requester, minute)
+        values (p_data ->> 'room_requester', date_trunc('minute', statement_timestamp()))
+        on conflict (requester, minute) do update set attempts = counters.attempts + 1
+        returning attempts into attempt_count;
+      if attempt_count > 6 then
+        raise exception '建房太频繁，请一分钟后再试';
+      end if;
+    end if;
+    if random() < 0.05 then
+      perform public.eat_cleanup();
+    end if;
+    insert into public.eat_rooms (room_code, host_id, filters, participants, participant_keys, member_order)
     values (p_code, p_actor, p_data -> 'filters', jsonb_build_object(p_actor, member),
-      jsonb_build_object(p_actor, actor_key))
+      jsonb_build_object(p_actor, actor_key), jsonb_build_array(p_actor))
     returning * into room;
   elsif p_action = 'read' then
     select * into room from public.eat_rooms
@@ -229,13 +344,17 @@ begin
       raise exception '房间不存在或已过期';
     end if;
     if p_action = 'join' and not (room.participant_keys ? p_actor) then
-      if room.status = 'final_voting' then
-        raise exception '初筛已结束，当前只有初筛成员可以参加最终投票';
+      if room.status = 'second_screening' then
+        raise exception '第二轮已开始。等这轮结束再加入下一局。';
       end if;
       room.participant_keys := room.participant_keys || jsonb_build_object(p_actor, actor_key);
+      room.member_order := (room.member_order - p_actor) || jsonb_build_array(p_actor);
     elsif room.participant_keys ->> p_actor is distinct from actor_key then
       raise exception '当前浏览器没有该成员的房间权限';
     end if;
+
+    quick_pick := coalesce(room.filters ->> 'selectionPolicy' = 'two_rounds'
+      and room.filters ->> 'mode' = 'quick' and room.filters -> 'quickPick' = 'true'::jsonb, false);
 
     case p_action
       when 'join', 'profile' then
@@ -244,6 +363,9 @@ begin
         if room.host_id <> p_actor or room.status not in ('lobby', 'revealed') then
           raise exception '只有房主可以开始新一轮盲投';
         end if;
+        if clock_timestamp() < (room.result ->> 'drawAt')::timestamptz then
+          raise exception '公共签箱正在开奖';
+        end if;
         if p_data -> 'revision' is distinct from to_jsonb(room.revision) then
           raise exception '房间成员或筛选已更新，请重新发牌';
         end if;
@@ -251,15 +373,23 @@ begin
           or jsonb_typeof(p_data -> 'seen_ids') is distinct from 'array' then
           raise exception '餐厅候选格式不正确';
         end if;
-        target := case when room.filters ->> 'dealCount' in ('3', '4', '5')
-          then (room.filters ->> 'dealCount')::int else 3 end;
+        target := case
+          when (room.filters ->> 'dealCount') ~ '^[0-9]{1,2}$'
+            and (room.filters ->> 'dealCount')::int between 2 and 20
+          then (room.filters ->> 'dealCount')::int
+          else 3
+        end;
         if p_action = 'screen' and (room.filters ->> 'mode' is distinct from 'full'
-          or jsonb_array_length(p_data -> 'candidate_ids') not between 1 and 120)
+          or jsonb_array_length(p_data -> 'candidate_ids') not between 1 and 250)
         then
           raise exception '完整筛选的候选列表无效';
         elsif p_action = 'deal' and room.filters ->> 'mode' = 'full' then
           raise exception '请先开启完整筛选';
-        elsif p_action = 'deal' and jsonb_array_length(p_data -> 'candidate_ids') <> target then
+        elsif p_action = 'deal' and quick_pick
+          and jsonb_array_length(p_data -> 'candidate_ids') not between 1 and 250 then
+          raise exception '第一轮的候选列表无效';
+        elsif p_action = 'deal' and not quick_pick
+          and jsonb_array_length(p_data -> 'candidate_ids') <> target then
           raise exception '请先确认 % 家候选餐厅', target;
         end if;
         if
@@ -278,48 +408,112 @@ begin
         room.candidate_ids := p_data -> 'candidate_ids';
         room.seen_ids := p_data -> 'seen_ids';
         room.votes := '{}'::jsonb;
+        room.ballot_receipts := '{}'::jsonb;
         room.result := null;
-      when 'vote', 'reveal' then
-        if room.status not in ('voting', 'screening', 'final_voting')
+      when 'vote' then
+        if room.status not in ('voting', 'screening', 'second_screening')
           or p_data -> 'round' is distinct from to_jsonb(room.round)
         then
           raise exception '本轮投票已结束，请查看最新房间状态';
         end if;
-        if p_action = 'vote' then
+          previous_ballot := room.votes -> p_actor;
           if jsonb_typeof(p_data -> 'votes') is distinct from 'object' then
             raise exception '请对所有候选餐厅表态';
           end if;
-          if room.status = 'final_voting' then
-            if jsonb_typeof(p_data -> 'votes' -> 'choice') is distinct from 'string'
-              or not (room.candidate_ids ? (p_data -> 'votes' ->> 'choice')) then
-              raise exception '请在入围餐厅里选一家';
+          target := case
+            when (room.filters ->> 'dealCount') ~ '^[0-9]{1,2}$'
+              and (room.filters ->> 'dealCount')::int between 2 and 20
+            then (room.filters ->> 'dealCount')::int
+            else 3
+          end;
+          if room.status = 'voting' and quick_pick then
+            -- 快速盲投第一轮：每人放入 1 到 N 家（like），刷到不想要的可以跳过（pass = 否决）。
+            if exists (select from jsonb_each(p_data -> 'votes') as v(id, choice)
+                  where choice not in ('"like"'::jsonb, '"pass"'::jsonb) or not (room.candidate_ids ? v.id))
+                or (select count(*) from jsonb_each(p_data -> 'votes') as v(id, choice) where choice = '"like"'::jsonb)
+                  not between 1 and least(target, jsonb_array_length(room.candidate_ids)) then
+              raise exception '请放入 1 到 % 家餐厅', least(target, jsonb_array_length(room.candidate_ids));
             end if;
-            room.votes := room.votes || jsonb_build_object(p_actor, jsonb_build_object('choice', p_data -> 'votes' ->> 'choice'));
+            room.votes := room.votes || jsonb_build_object(p_actor, p_data -> 'votes');
           elsif exists (select from jsonb_array_elements_text(room.candidate_ids) as c(id)
-                where coalesce((p_data -> 'votes') ->> id, '') not in ('like', 'pass'))
+                where coalesce((p_data -> 'votes') ->> id, '') not in ('like', 'pass', 'meh')
+                  or (room.status = 'second_screening' and (p_data -> 'votes') ->> id = 'meh'))
               or (select count(*) from jsonb_object_keys(p_data -> 'votes')) <> jsonb_array_length(room.candidate_ids) then
             raise exception '请对所有候选餐厅表态';
           else
             room.votes := room.votes || jsonb_build_object(p_actor, p_data -> 'votes');
           end if;
-        elsif room.status = 'screening' then
-          raise exception '请等所有成员完成初筛';
-        elsif room.host_id <> p_actor or room.votes = '{}'::jsonb then
-          raise exception '只有房主可在收到投票后提前开奖';
-        end if;
-        if p_action = 'reveal' or room.votes ?& array(select jsonb_object_keys(room.participants)) then
+          if previous_ballot is distinct from (room.votes -> p_actor) or not (room.ballot_receipts ? p_actor) then
+            room.ballot_receipts := room.ballot_receipts || jsonb_build_object(p_actor, room.revision + 1);
+          end if;
+        if room.votes ?& array(select jsonb_object_keys(room.participants)) then
           room := public.eat_advance(room);
         end if;
+      when 'react' then
+        if room.status <> 'revealed' or room.result ->> 'winnerId' is null
+          or p_data -> 'round' is distinct from to_jsonb(room.round)
+          or clock_timestamp() < (room.result ->> 'drawAt')::timestamptz then
+          raise exception '这轮尚未开奖或已经结束';
+        end if;
+        if coalesce(p_data ->> 'sticker', '') not in ('OK', 'WOW', '冲！', '再议…') then
+          raise exception '无效的回应贴纸';
+        end if;
+        room.result := jsonb_set(room.result, '{reactions}',
+          coalesce(room.result -> 'reactions', '{}'::jsonb) || jsonb_build_object(p_actor, p_data ->> 'sticker'));
       when 'leave' then
-        -- 房主可以退出页面再回来。成员主动退出会从后续投票人数中移除。
-        if room.host_id <> p_actor then
+        -- 房主独自在房间时主动退出不改动房间（回来还是房主）。
+        -- 有其他成员时，房主退出会把房主转给剩下的一位成员。成员主动退出会从后续投票人数中移除。
+        if room.host_id <> p_actor or room.participants - p_actor <> '{}'::jsonb then
           room.participants := room.participants - p_actor;
           room.participant_keys := room.participant_keys - p_actor;
-          if room.status <> 'revealed' then room.votes := room.votes - p_actor; end if;
-          if room.status in ('voting', 'screening', 'final_voting')
+          room.member_order := room.member_order - p_actor;
+          if room.host_id = p_actor then
+            -- 按加入顺序交给下一位成员；旧房间没有加入顺序时退回任意一位。
+            room.host_id := coalesce(
+              (select m.uid from jsonb_array_elements_text(room.member_order) with ordinality as m(uid, position)
+                where room.participants ? m.uid order by m.position limit 1),
+              (select key from jsonb_object_keys(room.participants) as k(key) limit 1));
+          end if;
+          if room.status <> 'revealed' then
+            room.votes := room.votes - p_actor;
+            room.ballot_receipts := room.ballot_receipts - p_actor;
+          end if;
+          if room.status in ('voting', 'screening', 'second_screening')
             and room.votes ?& array(select jsonb_object_keys(room.participants)) then
             room := public.eat_advance(room);
           end if;
+        end if;
+      when 'force' then
+        -- 房主不等还没提交的人：按已收到的选择直接结算本轮，没交的人这轮视为跳过。
+        if room.host_id <> p_actor then
+          raise exception '只有房主可以直接开箱';
+        end if;
+        if room.status not in ('voting', 'screening', 'second_screening')
+          or p_data -> 'round' is distinct from to_jsonb(room.round) then
+          raise exception '本轮投票已结束，请查看最新房间状态';
+        end if;
+        if room.votes = '{}'::jsonb then
+          raise exception '至少要有一个人提交后才能开箱';
+        end if;
+        room := public.eat_advance(room);
+      when 'kick' then
+        kicked := p_data ->> 'target';
+        if room.host_id <> p_actor then
+          raise exception '只有房主可以移出成员';
+        end if;
+        if kicked is null or kicked = p_actor or not (room.participants ? kicked) then
+          raise exception '要移出的成员不在房间里';
+        end if;
+        room.participants := room.participants - kicked;
+        room.participant_keys := room.participant_keys - kicked;
+        room.member_order := room.member_order - kicked;
+        if room.status <> 'revealed' then
+          room.votes := room.votes - kicked;
+          room.ballot_receipts := room.ballot_receipts - kicked;
+        end if;
+        if room.status in ('voting', 'screening', 'second_screening')
+          and room.votes ?& array(select jsonb_object_keys(room.participants)) then
+          room := public.eat_advance(room);
         end if;
       else
         raise exception '未知房间操作';
@@ -327,9 +521,9 @@ begin
 
     if p_action <> 'join' or room.participants <> (select participants from public.eat_rooms where room_code = p_code) then
       update public.eat_rooms set
-        status = room.status, round = room.round, participants = room.participants,
-        participant_keys = room.participant_keys, candidate_ids = room.candidate_ids,
-        seen_ids = room.seen_ids, votes = room.votes, result = room.result,
+        status = room.status, host_id = room.host_id, round = room.round, participants = room.participants,
+        participant_keys = room.participant_keys, member_order = room.member_order, candidate_ids = room.candidate_ids,
+        seen_ids = room.seen_ids, votes = room.votes, ballot_receipts = room.ballot_receipts, result = room.result,
         revision = room.revision + 1, updated_at = now()
       where room_code = p_code returning * into room;
 
@@ -340,7 +534,17 @@ begin
 
   select coalesce(jsonb_object_agg(v.id, case when v.id = p_actor then v.ballot else '{}'::jsonb end), '{}'::jsonb)
     into response_votes from jsonb_each(room.votes) as v(id, ballot);
-  return (to_jsonb(room) - 'participant_keys') || jsonb_build_object('votes', response_votes);
+  response_submissions := public.eat_submission_summary(room.votes, room.ballot_receipts,
+    coalesce(room.filters ->> 'selectionPolicy' = 'two_rounds', false));
+  response_time := clock_timestamp();
+  response_result := room.result;
+  if response_time < (response_result ->> 'drawAt')::timestamptz then
+    -- 留下签池和公共时间。签号、随机证明和中签店一起解锁。
+    response_result := response_result - 'winnerId' - 'draw';
+  end if;
+  return (to_jsonb(room) - 'participant_keys' - 'ballot_receipts' - 'member_order')
+    || jsonb_build_object('votes', response_votes, 'submissions', response_submissions,
+      'result', response_result, 'serverTime', response_time);
 end
 $$;
 
