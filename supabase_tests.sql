@@ -72,7 +72,12 @@ begin
   assert not (r -> 'participants' ? 'u_bob'), 'kicked member should be gone';
   assert r ->> 'status' = 'second_screening' and r -> 'candidate_ids' = '["a","c"]'::jsonb,
     'kick should advance once everyone left has voted';
-  perform pg_temp.expect_error('read', 'aaaaaaaaaaaaaaa2', 'u_bob', '{}', '尚未加入');
+  begin
+    perform pg_temp.call('read', 'aaaaaaaaaaaaaaa2', 'u_bob');
+    raise exception 'kicked member should be rejected with PT404';
+  exception when sqlstate 'PT404' then
+    null;
+  end;
 
   -- 4. 第二轮全员跳过：没有可抽的签。
   r := pg_temp.call('vote', 'aaaaaaaaaaaaaaa2', 'u_host', '{"round":2,"votes":{"a":"pass","c":"pass"}}');

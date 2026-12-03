@@ -335,7 +335,7 @@ begin
       where room_code = p_code and participant_keys ->> p_actor = actor_key
       and updated_at >= now() - interval '7 days';
     if not found then
-      raise exception '房间不存在、已过期或尚未加入';
+      raise exception using errcode = 'PT404', message = '房间不存在、已过期或尚未加入';
     end if;
   else
     select * into room from public.eat_rooms where room_code = p_code

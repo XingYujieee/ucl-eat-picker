@@ -36,6 +36,9 @@ async function callRoom(env, payload, rpc = "eat_room") {
   if (response.ok && data !== null) return data.error ? json({ error: data.error }, data.status || 400) : json(data);
   if (data?.code === "P0001") return json({ error: data.message }, 400);
   if (data?.code === "PT403") return json({ error: data.message }, 403);
+  if (data?.code === "PT404" && payload.p_action === "read") {
+    return json({ error: data.message, code: "NOT_MEMBER" }, 404);
+  }
   return json({ error: "房间服务暂时无法连接，请稍后重试。" }, 502);
 }
 
@@ -123,11 +126,13 @@ function roomEvents(request, env) {
       const endpoint = new URL("/realtime/v1/websocket", env.SUPABASE_URL);
       endpoint.searchParams.set("apikey", env.SUPABASE_PUBLISHABLE_KEY);
       endpoint.searchParams.set("vsn", "1.0.0");
+      const controller = new AbortController();
+      const connectTimeout = setTimeout(() => controller.abort(), 8000);
       const upgraded = await fetch(endpoint, {
         headers: { Upgrade: "websocket" },
         redirect: "manual",
-        signal: AbortSignal.timeout(8000)
-      });
+        signal: controller.signal
+      }).finally(() => clearTimeout(connectTimeout));
       upstream = upgraded.webSocket;
       if (!upstream) {
         finish(1011);
@@ -269,9 +274,9 @@ export default {
     if (type.startsWith("text/html")) {
       const websocketOrigin = url.protocol === "https:" ? "wss://" + url.host : "ws://" + url.host;
       headers.set("Content-Security-Policy",
-        `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; connect-src 'self' ${websocketOrigin}; object-src 'none'; base-uri 'none'`);
+        `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' ${websocketOrigin}; object-src 'none'; base-uri 'none'`);
     }
-    if (type === "image/webp") {
+    if (type === "image/webp" || type === "font/woff2") {
       headers.set("Cache-Control", "public, max-age=3600");
       const bytes = request.method === "HEAD" ? null : Uint8Array.from(atob(body), (ch) => ch.charCodeAt(0));
       return new Response(bytes, { headers });

@@ -27,6 +27,7 @@
 - Supabase SQL Editor 依次运行 `supabase_schema.sql`、`supabase_invites.sql`、`supabase_restaurants.sql`（餐厅库云端表，`/api/restaurants` 从这里读，没有这张表时退回打包的 JSON）。饭局表仅供授权后的房间操作使用。
 - Sites 的服务端环境变量包括 `SUPABASE_URL`、`SUPABASE_PUBLISHABLE_KEY` 和 `ROOM_API_TOKEN`。将代理令牌的 SHA-256 摘要写入 `public.eat_room_api_settings.proxy_token_sha256`。代理验收通过后设 `require_proxy = true`。
 - 改过 SQL 后重新运行 `supabase_schema.sql` 和 `supabase_restaurants.sql`（可重复执行）。`supabase_tests.sql` 是房间状态机的回归测试，在本地 Postgres 里运行，全部在事务里回滚。
+- 更新「移出房间」状态码时，先运行 `supabase_schema.sql`，再构建和部署 Worker。房间读取拒绝会由 Worker 转成 `NOT_MEMBER`，前端据此退出房间。
 - 餐厅库更新后运行 `node scripts/sync-restaurants.mjs push --prune`，云端会去掉旧的默认 4.5 分和已删掉的店；`pull` 会保留本地文件原有顺序。
 - 使用 `node scripts/build.mjs` 将浏览器资源打包进 Sites Worker。构建从托管站点的 `.openai/hosting.json` 读取站点配置。部署包的服务端入口为 `dist/server/index.js`。
 
@@ -47,7 +48,9 @@
 
 **房主** 房间里还有其他成员时，房主主动退出会把房主转给下一位成员；只剩房主一人时退出不改动房间。
 
-**动效** 换页时旧页面在覆盖层里抬起淡出，新页面的卡片依次落下，硬投影随落桌出现；投签台在两页之间平滑移动而不是重新出现。同屏按钮按下后有轻微回弹，计数变化有翻牌。参数集中在 `js/app.js` 的 `MOTION` 常量；系统开启「减少动态效果」时全部关闭。
+**动效** 页面转场参数在 `js/app.js` 的 `MOTION` 常量。投签台在两页之间平滑移动，开奖滚轴减速后回到中心线。离屏和后台的循环动画暂停，尊重系统的「减少动态效果」设置。
+
+**前端结构** 浏览器原生模块分别处理房间同步（`js/sync.js`）、抽签（`js/draw.js`）、滑卡（`js/swipe.js`）、渲染与转场（`js/render.js`、`js/render-motion.js`）和口味（`js/taste.js`）。正文用系统字体，标题和数字用 `fonts/` 内的 WOFF2 子集，字体许可证也在该目录。
 
 **后续** 跨设备同步本人评价需要账号与独立的 Supabase 行级权限，暂不做。
 

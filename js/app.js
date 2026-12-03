@@ -1,3 +1,11 @@
+import { RoomSyncEngine } from "./sync.js";
+import * as Taste from "./taste.js";
+import { buildReel, createDrawControls, REEL_FIRST } from "./draw.js";
+import { createSwipeControls } from "./swipe.js";
+import { bindMotionVisibility, landBlocks, measureLanding, observeAmbientMotion } from "./render-motion.js";
+import { compactPrice, escapeHtml, externalLink, mainPriceRange, renderRatingBadge,
+  renderMealReview, renderRestaurantCard, renderSheet, reviewRatingCaption } from "./render.js";
+
 // ============================================================
 // 今天吃啥 · 饭局盲投拍板器 - 主交互逻辑
 // 新粗野主义 + Y2K 弹窗便利贴三屏改版
@@ -69,6 +77,7 @@
     swipeMotion: null,
     cancelSwipe: null,
     activeModal: null,
+    roomConfirmation: null,
     mealsFilter: "all",
     reviewDraft: null,
     reviewReturn: null,
@@ -78,6 +87,7 @@
     shortlist: null,
     draw: null,
     drawFrame: 0,
+    stopDrawResize: null,
     drawCheckTimer: 0,
     depositMotions: [],
     boxHandoff: null,
@@ -107,7 +117,13 @@
     }
   };
 
-  const sync = new window.RoomSyncEngine(state.profile.uid);
+  const sync = new RoomSyncEngine(state.profile.uid);
+  const { animateSwipeCommit, bindSwipeGesture } = createSwipeControls(state, {
+    mehScale, triggerMascotExpr, triggerQianxiangToast, reviewCandidate, applySwipeChoice, secondRound: SECOND_ROUND
+  });
+  const { animateDraw, ensureCaseAudio } = createDrawControls(state, {
+    ballotProgressContent, drawName, finishDraw, render, triggerMascotExpr
+  });
 
   function loadProfile() {
     try {
@@ -190,20 +206,12 @@
   }
 
   function personalTaste() {
-    return window.EatTaste.learnTaste(readVisits(), allKnownRestaurants(), state.profile.seedCategories || []);
+    return Taste.learnTaste(readVisits(), allKnownRestaurants(), state.profile.seedCategories || []);
   }
 
   function visitSummary() {
-    return window.EatTaste.summarizeVisits(readVisits(), allKnownRestaurants());
+    return Taste.summarizeVisits(readVisits(), allKnownRestaurants());
   }
-
-  const RATING_CAPTIONS = {
-    5: "5 分 · 惊艳必刷！列入个人红榜",
-    4: "4 分 · 挺满意，还会再去",
-    3: "3 分 · 中规中矩，不功不过",
-    2: "2 分 · 略踩雷，不太推荐",
-    1: "1 分 · 拔草避雷，下次绕道"
-  };
 
   function renderPersonalMemory(r) {
     if (!r) return "";
@@ -214,7 +222,7 @@
     const prefLabel = summary.preference === "boost" ? "❤️ 偏爱" : summary.preference === "avoid" ? "🚫 个人避雷" : "";
     const liked = [...summary.likedDishes].slice(0, 3);
     const disliked = [...summary.dislikedDishes].slice(0, 2);
-    const tagMap = new Map((window.EatTaste.FEEDBACK_TAGS || []).map((t) => [t.id, t.label]));
+    const tagMap = new Map((Taste.FEEDBACK_TAGS || []).map((t) => [t.id, t.label]));
     const tagLabels = [...summary.tags].map((id) => tagMap.get(id)).filter(Boolean).slice(0, 2);
     const details = [
       liked.length ? `👍 必点：${liked.join("、")}` : "",
@@ -240,20 +248,20 @@
 
   // 自己的画像带样本量（用于 Thompson 抽样的不确定性），同桌只用他们分享的分数。
   function roomTastes(room) {
-    const own = window.EatTaste.ownProfile(readVisits(), allKnownRestaurants(), state.profile.seedCategories || []);
+    const own = Taste.ownProfile(readVisits(), allKnownRestaurants(), state.profile.seedCategories || []);
     const others = Object.values(room.participants || {})
       .filter((member) => member.uid !== state.profile.uid)
-      .map((member) => window.EatTaste.sharedProfile(member.taste || {}));
+      .map((member) => Taste.sharedProfile(member.taste || {}));
     return [own, ...others].filter((profile) => Object.values(profile).some((stat) => stat.mean));
   }
 
   function tasteModeOf(filters) {
-    return window.EatTaste.TASTE_MODES[filters?.tasteMode] || window.EatTaste.TASTE_MODES.balanced;
+    return Taste.TASTE_MODES[filters?.tasteMode] || Taste.TASTE_MODES.balanced;
   }
 
   // 照片墙：每个菜品类别挑一张有图的菜做封面，按"有图优先、店数多优先"排序。
   function tasteWallTiles() {
-    const labels = window.EatTaste.DISH_CATEGORIES;
+    const labels = Taste.DISH_CATEGORIES;
     const groups = new Map();
     for (const restaurant of roomRestaurants()) {
       if (restaurant.unavailable) continue;
@@ -537,31 +545,6 @@
     } catch (error) { showToast(error.message); }
   }
 
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // 只展示有来源的评分（目前是 Google Maps 快照），没有来源的店不显示星级。
-  function renderRatingBadge(r) {
-    if (!Number.isFinite(r.rating) || !r.ratingSource) return "";
-    const count = Number.isInteger(r.googleReviewCount)
-      ? (r.googleReviewCount >= 1000 ? (r.googleReviewCount / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(r.googleReviewCount))
-      : "";
-    const title = `${r.ratingSource} 评分${count ? `，${r.googleReviewCount} 条评价` : ""}${r.ratingCheckedAt ? `（${r.ratingCheckedAt} 核对）` : ""}`;
-    return `<div class="rating-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">G ⭐ ${r.rating.toFixed(1)}${count ? `<small> · ${count}</small>` : ""}</div>`;
-  }
-
-  function externalLink(label, url, className = "ext-link") {
-    let href;
-    try { href = new URL(url); } catch (_) { return ""; }
-    if (href.protocol !== "https:") return "";
-    return `<a class="${className}" href="${escapeHtml(href.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  }
-
   function handleDishImgError(event) {
     const image = event.target;
     if (!image.classList?.contains("dish-img")) return;
@@ -641,29 +624,6 @@
     return sync.isCloudMode() ? state.baseRestaurants : state.restaurants;
   }
 
-  function mainPriceRange(restaurant) {
-    if (!restaurant?.menuEvidence) return null;
-    const prices = (restaurant.signatureDishes || []).filter((dish) => dish.main && Number.isFinite(dish.price))
-      .map((dish) => dish.price);
-    return prices.length ? { low: Math.min(...prices), high: Math.max(...prices) } : null;
-  }
-
-  function pounds(value) {
-    return "£" + value.toFixed(2);
-  }
-
-  function formatRange(range, multiplier = 1) {
-    if (!range) return "待核";
-    const low = pounds(range.low * multiplier);
-    return range.low === range.high ? low : `${low}–${pounds(range.high * multiplier)}`;
-  }
-
-  function compactPrice(restaurant) {
-    const range = mainPriceRange(restaurant);
-    return range ? `${restaurant.menuEvidence.scope ? "早午餐" : "主菜"} ${formatRange(range)}` : "菜单价待核";
-  }
-
-  // 根据房间全员硬性忌口 + 房间筛选条件过滤候选池
   function filterEligibleRestaurants(room) {
     const f = room.filters || {};
     const participants = Object.values(room.participants || {});
@@ -774,7 +734,7 @@
     if (policy === "random") return shuffleIds(pool);
     const sample = () => (randomTicket(0x100000000).ticket + 0.5) / 0x100000000;
     const ids = policy === "taste"
-      ? window.EatTaste.orderByTaste(pool, [window.EatTaste.ownProfile(readVisits(), allKnownRestaurants(), state.profile.seedCategories || [])],
+      ? Taste.orderByTaste(pool, [Taste.ownProfile(readVisits(), allKnownRestaurants(), state.profile.seedCategories || [])],
         sample, { mode: room.filters?.tasteMode, visitedIds: new Set(readVisits().map((visit) => visit.id)) })
       : shuffleIds(pool);
     const avoided = visitSummary().avoidIds;
@@ -1000,6 +960,7 @@
       if (progress && !ownBallotChanged) {
         const disclosureOpen = progress.querySelector(".deposit-own")?.open;
         progress.innerHTML = ballotProgressContent(nextRoom);
+        observeAmbientMotion(progress);
         if (disclosureOpen) progress.querySelector(".deposit-own")?.setAttribute("open", "");
         tickCounters(progress, !reducedMotion());
         if (!reducedMotion()) scheduleBoxBumps();
@@ -1019,9 +980,7 @@
   async function onCreateRoom() {
     if (state.joiningRoom) return;
     state.joiningRoom = true;
-    const roomCode = sync.isCloudMode()
-      ? window.RoomSyncEngine.randomHex(8)
-      : String(Math.floor(1000 + Math.random() * 9000));
+    const roomCode = sync.isCloudMode() ? RoomSyncEngine.randomHex(8) : null;
     const roomObj = {
       room_code: roomCode,
       status: "lobby",
@@ -1148,6 +1107,10 @@
     cancelDraw();
     history.replaceState(null, "", location.pathname + location.search);
     state.room = null;
+    if (state.activeModal === "room-confirmation") {
+      state.activeModal = null;
+      state.roomConfirmation = null;
+    }
     state.shortlist = null;
     state.screen = "home";
     render({ scrollTop: true });
@@ -1158,12 +1121,10 @@
   async function forceAdvance() {
     const room = state.room;
     if (!room || room.host_id !== state.profile.uid || !BALLOT_STAGES.has(room.status)) return;
-    const waiting = Object.keys(room.participants).filter((id) => !room.votes?.[id]).length;
     if (!Object.keys(room.votes || {}).length) {
       showToast("至少要有一个人提交后才能开箱。");
       return;
     }
-    if (!confirm(`还有 ${waiting} 人没提交，这一轮按已交的选择直接开箱吗？没交的人这轮视为弃权。`)) return;
     try {
       const updated = await sync.mutateRoom(room.room_code, (latest) => {
         if (latest.round !== room.round || latest.status !== room.status) throw new Error("本轮已结束，请查看最新房间状态。");
@@ -1181,7 +1142,6 @@
     const room = state.room;
     const member = room?.participants?.[uid];
     if (!member || room.host_id !== state.profile.uid || uid === state.profile.uid) return;
-    if (!confirm(`把「${member.name}」移出房间吗？对方需要重新输入邀请码才能回来。`)) return;
     try {
       const updated = await sync.mutateRoom(room.room_code, (latest) => {
         if (!latest.participants[uid]) return null;
@@ -1212,7 +1172,7 @@
     }
     const policy = room.filters?.recentPolicy;
     const profiles = policy === "taste" ? roomTastes(room) : [];
-    const ids = policy === "taste" ? window.EatTaste.orderByTaste(eligible, profiles,
+    const ids = policy === "taste" ? Taste.orderByTaste(eligible, profiles,
       () => (randomTicket(0x100000000).ticket + 0.5) / 0x100000000,
       { mode: room.filters?.tasteMode, visitedIds: new Set(readVisits().map((visit) => visit.id)) })
       : shuffleIds(eligible);
@@ -1499,118 +1459,13 @@
     }
   }
 
-  function renderRestaurantCardInner(r, extraFooterHtml = "", prioritizePhoto = false) {
-    if (!r) {
-      return `<div class="rest-card jpg-window is-missing">
-        <div class="jpg-window-bar"><span class="jpg-window-name"><span class="win-dots"><i></i><i></i><i></i></span>MISSING.JPG</span></div>
-        <div class="jpg-card-body"><div class="rest-header"><div><h3 class="rest-name-zh">餐厅资料暂缺</h3>
-        <p class="rest-name-en">这家店不在当前餐厅库里，可能已下架或只存在于房主的浏览器。</p></div></div>
-        ${extraFooterHtml}</div>
-      </div>`;
-    }
-
-    const theme = window.EatMascot.cardTheme(r);
-    const jpgName = window.EatMascot.jpgTitle(r);
-    const cleanText = window.EatMascot.cleanCopy;
-
-    const seatLabel = {
-      easy: "👥 大桌友好",
-      medium: "🪑 可能拼桌",
-      hard: "⚠️ 窄位吧台"
-    }[r.seatGroup5to6] || "🪑 常规座位";
-
-    const queueLabel = {
-      low: "⚡ 基本免排",
-      medium: "⏳ 小排10m",
-      high: "🔥 排队王"
-    }[r.queueLevel] || "⏳ 视饭点而定";
-
-    const mains = mainPriceRange(r);
-    const payLabel = `${r.cashOnly ? "💴 只收现金" : "💳 可刷卡"}${mains ? ` · ${formatRange(mains)}` : ""}`;
-    const evidence = r.menuEvidence;
-    const surcharge = evidence?.service;
-    const menuDishes = r.signatureDishes || [];
-    const dishesHtml = [...menuDishes.filter((dish) => dish.photo?.url),
-      ...menuDishes.filter((dish) => !dish.photo?.url)].map((dish, index) => `
-      <div class="dish-card ${dish.photo?.url ? "has-photo" : ""}" style="background:${theme.dishBg};">
-        ${dish.photo?.url ? `<figure class="dish-photo">
-          <img class="dish-img" src="${escapeHtml(dish.photo.url)}" alt="${escapeHtml(dish.name)}"
-            loading="${prioritizePhoto && index === 0 ? "eager" : "lazy"}"
-            ${prioritizePhoto && index === 0 ? 'fetchpriority="high"' : ""} decoding="async" draggable="false">
-          ${dish.photo.source ? `<figcaption>${externalLink("菜图出处 ↗", dish.photo.source, "photo-source")}</figcaption>` : ""}
-        </figure>` : ""}
-        <div class="dish-info">
-          <div class="dish-title">${escapeHtml(dish.name)}</div>
-          ${dish.photo?.note || dish.availabilityNote ? `<small>${escapeHtml([dish.photo?.note, dish.availabilityNote].filter(Boolean).join(" · "))}</small>` : ""}
-          ${Number.isFinite(dish.price) ? `<div class="dish-price">${pounds(dish.price)}${dish.priceUnit === "per_person" ? " / 人" : ""}</div>` : ""}
-        </div>
-      </div>`).join("");
-
-    const voteState = state.draftVotes[r.id];
-    const stateCls = voteState === "pass" ? "vote-pass" : voteState === "like" ? "vote-like" : voteState === "meh" ? "vote-meh" : "";
-    const locLine = [cleanText(r.address || r.area), cleanText(r.transportText)].filter(Boolean).join(" · ");
-
-    return `
-      <div class="jpg-card-stack">
-        <div class="rest-card jpg-window ${stateCls}" style="--card-bar:${theme.bar};--card-tint:${theme.bg};">
-          <div class="jpg-window-bar">
-            <span class="jpg-window-name"><span class="win-dots"><i></i><i></i><i></i></span><span class="jpg-window-text" title="${escapeHtml(jpgName)}">${escapeHtml(jpgName)}</span></span>
-            ${renderRatingBadge(r)}
-          </div>
-          <div class="jpg-card-body">
-            <div class="rest-header">
-              <div>
-                <h3 class="rest-name-zh">${escapeHtml(r.nameZh || r.name)}</h3>
-                <p class="rest-name-en">${escapeHtml(r.name)} · ${escapeHtml(r.cuisineLabel || "")}</p>
-              </div>
-            </div>
-            ${renderPersonalMemory(r)}
-            ${r.unavailable ? `<p class="availability-note">${escapeHtml(r.statusNote || "这家店已暂停推荐。")}</p>` : ""}
-
-            <div class="meta-badges">
-              <span class="badge loc">📍 ${escapeHtml(locLine)}</span>
-            </div>
-
-            <div class="logistics-strip" aria-label="排队、座位与付款信息">
-              <div class="logistics-cell"><small>排队</small><strong>${queueLabel}</strong></div>
-              <div class="logistics-cell"><small>5–6 人桌</small><strong>${seatLabel}</strong></div>
-              <div class="logistics-cell"><small>付款 · 主菜</small><strong>${escapeHtml(payLabel)}</strong></div>
-            </div>
-
-            ${evidence && (mains || surcharge) ? `<div class="price-strip">
-              <div><div class="price-cell-label">${evidence.scope ? escapeHtml(evidence.scope) : evidence.manual ? "手填主菜参考" : "已核主菜样本"}</div><div class="price-cell-val">${formatRange(mains)}</div></div>
-              <div><div class="price-cell-label">服务费</div><div class="price-cell-val">${surcharge ? escapeHtml(surcharge.label) : "待核"}</div></div>
-              <div><div class="price-cell-label">主菜含费参考</div><div class="price-cell-val highlight">${mains && Number.isFinite(surcharge?.pct)
-                ? formatRange(mains, 1 + surcharge.pct / 100) : "按账单"}</div></div>
-            </div>` : '<p class="menu-note">门店价格待核 · 可查看菜单</p>'}
-
-            ${dishesHtml ? `<section class="menu-section">
-              <div class="menu-section-header"><h4>招牌菜与价格</h4>
-                ${evidence ? (evidence.source ? externalLink(`菜单来源 · ${escapeHtml(evidence.checked)}`, evidence.source, "menu-source")
-                  : `<span class="menu-source">${escapeHtml(evidence.checked)}</span>`) : ""}</div>
-              <div class="dishes-scroll">${dishesHtml}</div>
-            </section>` : ""}
-
-            ${(r.pros || r.cons || r.summary) ? `<div class="reviews-box">
-              ${r.pros ? `<p class="rev-line"><span class="rev-tag pro">👍 优点</span>${escapeHtml(cleanText(r.pros))}</p>` : ""}
-              ${r.cons ? `<p class="rev-line"><span class="rev-tag con">🤏 槽点</span>${escapeHtml(cleanText(r.cons))}</p>` : ""}
-              ${r.summary ? `<p class="rev-summary"><span class="rev-tag sum">💬 综合评价</span>${escapeHtml(cleanText(r.summary))}</p>` : ""}
-            </div>` : ""}
-
-            <div class="ext-links">
-              ${externalLink("Google 地图", r.links?.googleMaps)}
-              ${externalLink("官网 / 菜单", r.links?.menu)}
-              ${externalLink("搜菜单和评价", r.links?.reviews || r.links?.baimi)}
-              ${externalLink(r.hasReviewNote ? "小红书食评" : "搜小红书", r.links?.xiaohongshu)}
-              <button type="button" class="plain-action copy-place" data-action="copy-place"
-                data-text="${escapeHtml([r.name, cleanText(r.area), "London"].filter(Boolean).join(" "))}">复制店名</button>
-            </div>
-
-            ${extraFooterHtml}
-          </div>
-        </div>
-      </div>
-    `;
+  function renderRestaurantCardInner(restaurant, extraFooterHtml = "", prioritizePhoto = false) {
+    return renderRestaurantCard(restaurant, {
+      extraFooterHtml,
+      prioritizePhoto,
+      personalMemory: restaurant ? renderPersonalMemory(restaurant) : "",
+      voteState: state.draftVotes[restaurant?.id]
+    });
   }
 
   // ============================================================
@@ -1635,62 +1490,6 @@
 
   function reducedMotion() {
     return matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  // 新页面里需要依次落下的"纸片"：主区域的直接子元素；很高的布局容器再往里拆一层。
-  function sceneBlocks(main, skip) {
-    const limit = innerHeight + 40;
-    const blocks = [];
-    const visit = (parent, depth) => {
-      for (const child of parent.children) {
-        if (skip && child === skip) continue;
-        if (skip && child.contains(skip)) {
-          if (depth < 2) visit(child, depth + 1);
-          continue;
-        }
-        const rect = child.getBoundingClientRect();
-        if (!rect.height || rect.top > limit) continue;
-        if (depth < 2 && rect.height > innerHeight * 0.85 && child.children.length > 1) {
-          visit(child, depth + 1);
-          continue;
-        }
-        blocks.push(child);
-      }
-    };
-    visit(main, 0);
-    return blocks.slice(0, 9);
-  }
-
-  function landBlocks(blocks, preset) {
-    // 只有一两张大卡片时，卡片里的内容在卡片落定后再依次出现，层次更清楚。
-    if (blocks.length <= 2 && preset.stagger) {
-      const host = blocks.find((element) => element.getBoundingClientRect().height > 220);
-      const body = host?.querySelector(":scope > .window-body") || host;
-      const inner = body ? [...body.children].filter((element) => element.getBoundingClientRect().top < innerHeight) : [];
-      inner.slice(0, 7).forEach((element, index) => {
-        element.animate([
-          { opacity: 0, transform: preset.axis === "x" ? `translate3d(${Math.sign(preset.from) * 12}px, 0, 0)` : `translate3d(0, ${Math.sign(preset.from) * 10}px, 0)` },
-          { opacity: 1, transform: "none" }
-        ], { duration: 340, delay: preset.delay + 100 + index * 35, easing: MOTION.spring, fill: "backwards" });
-      });
-    }
-    blocks.forEach((element, index) => {
-      const offset = preset.axis === "x" ? `translate3d(${preset.from}px, 0, 0)` : `translate3d(0, ${preset.from}px, 0)`;
-      const start = { opacity: 0, transform: `${offset} scale(${preset.scale})` };
-      const end = { opacity: 1, transform: "none" };
-      // 纸片落桌：硬投影从贴紧到正常距离。只处理单层投影，避免插值出错。
-      const shadow = getComputedStyle(element).boxShadow;
-      if (shadow && shadow !== "none" && !/\),/.test(shadow)) {
-        start.boxShadow = shadow.replace(/-?\d+(\.\d+)?px/g, "0px");
-        end.boxShadow = shadow;
-      }
-      element.animate([start, end], {
-        duration: preset.duration,
-        delay: preset.delay + Math.min(index, 6) * preset.stagger,
-        easing: MOTION.spring,
-        fill: "backwards"
-      });
-    });
   }
 
   // 同一屏里的按钮重新渲染后，给刚按下的那个一个轻微回弹，替代瞬间跳变。
@@ -1725,6 +1524,35 @@
       ], { duration: 300, easing: MOTION.spring });
     });
   }
+
+  function setPressed(button, pressed) {
+    button.classList.toggle("active", pressed);
+    button.setAttribute("aria-pressed", String(pressed));
+  }
+
+  function setGroupSelection(button, field, value) {
+    button.parentElement.querySelectorAll(`[data-action="${button.dataset.action}"]`).forEach((item) => {
+      setPressed(item, item.dataset[field] === value);
+    });
+  }
+
+  function updateReviewRating(button) {
+    const rating = Number(button.dataset.rating);
+    const draft = state.reviewDraft;
+    draft.rating = rating;
+    if (draft.preference === "normal" && (rating === 1 || rating === 5)) {
+      draft.preference = rating === 1 ? "avoid" : "boost";
+    }
+    const form = button.closest("form");
+    button.parentElement.querySelectorAll("[data-rating]").forEach((star) => {
+      const value = Number(star.dataset.rating);
+      star.classList.toggle("lit", value <= rating);
+      star.setAttribute("aria-checked", String(value === rating));
+      star.tabIndex = value === rating ? 0 : -1;
+    });
+    form.querySelector(".star-caption").textContent = reviewRatingCaption(rating);
+    setGroupSelection(form.querySelector("[data-pref]"), "pref", draft.preference);
+  }
   let outgoingScene = null;
 
   function mainScene() {
@@ -1757,28 +1585,97 @@
       render();
       return;
     }
+    const closing = state.activeModal;
+    const confirmation = state.roomConfirmation;
+    const finishClose = () => {
+      if (state.activeModal !== closing || state.roomConfirmation !== confirmation) return;
+      state.activeModal = null;
+      if (closing === "room-confirmation") {
+        const { trigger, action, uid } = state.roomConfirmation;
+        state.roomConfirmation = null;
+        renderRoomConfirmation();
+        const fallback = [...document.querySelectorAll(`[data-action="${action}"]`)]
+          .find((button) => button.dataset.uid === uid);
+        (trigger.isConnected ? trigger : fallback || document.querySelector(".brand"))?.focus({ preventScroll: true });
+      } else {
+        render();
+      }
+    };
     const backdrop = document.querySelector(".modal-backdrop");
     if (!backdrop || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      state.activeModal = null;
-      render();
+      finishClose();
       return;
     }
     if (backdrop.classList.contains("is-closing")) return;
-    const closing = state.activeModal;
     backdrop.classList.remove("is-steady", "is-switching");
     backdrop.classList.add("is-closing");
     const finish = () => {
       clearTimeout(timer);
       backdrop.removeEventListener("animationend", onEnd);
-      if (state.activeModal !== closing) return;
-      state.activeModal = null;
-      render();
+      finishClose();
     };
     const onEnd = (event) => {
       if (event.target === backdrop) finish();
     };
     const timer = setTimeout(finish, 205);
     backdrop.addEventListener("animationend", onEnd);
+  }
+
+  function renderRoomConfirmation() {
+    renderedModalKey = state.activeModal;
+    const app = document.getElementById("app");
+    renderModalLayer(app);
+    if (!state.activeModal && !state.cancelSwipe) bindSwipeGesture();
+    window.EatGuide?.onRender({ scene: mainScene(), room: { isHost: state.room?.host_id === state.profile.uid },
+      modalOpen: Boolean(state.activeModal) });
+  }
+
+  function requestRoomConfirmation(trigger) {
+    const room = state.room;
+    if (!room || state.roomConfirmation) return;
+    const { action, uid } = trigger.dataset;
+    let title, message, label;
+    if (action === "force-advance") {
+      const waiting = Object.keys(room.participants).filter((id) => !room.votes?.[id]).length;
+      title = "按已交的选择开箱？";
+      message = `还有 ${waiting} 人没提交，没交的人这轮视为弃权。`;
+      label = "确认开箱";
+    } else if (action === "kick-member") {
+      const member = room.participants[uid];
+      if (!member) return;
+      title = "移出房间？";
+      message = `「${member.name}」需要重新输入邀请码才能回来。`;
+      label = "确认移出";
+    } else {
+      const handingOver = room.host_id === state.profile.uid && Object.keys(room.participants).length > 1;
+      title = "离开房间？";
+      message = handingOver ? "离开后，房主会转给下一位成员。" : "离开后将返回首页。";
+      label = "确认离开";
+    }
+    state.roomConfirmation = { action, uid, trigger, title, message, label, code: room.room_code, round: room.round, status: room.status };
+    state.activeModal = "room-confirmation";
+    renderRoomConfirmation();
+    document.querySelector("[data-confirm-cancel]")?.focus({ preventScroll: true });
+  }
+
+  async function confirmRoomAction() {
+    const confirmation = state.roomConfirmation;
+    if (!confirmation || state.activeModal !== "room-confirmation"
+      || document.querySelector(".modal-backdrop.is-closing")) return;
+    const room = state.room;
+    state.roomConfirmation = null;
+    state.activeModal = null;
+    renderRoomConfirmation();
+    (confirmation.trigger.isConnected ? confirmation.trigger : document.querySelector(".brand"))?.focus({ preventScroll: true });
+    if (room?.room_code !== confirmation.code) return;
+    if (confirmation.action === "force-advance") {
+      if (room.round === confirmation.round && room.status === confirmation.status) await forceAdvance();
+      else showToast("本轮已结束，请查看最新房间状态。");
+    } else if (confirmation.action === "kick-member") {
+      await kickMember(confirmation.uid);
+    } else {
+      await leaveRoom();
+    }
   }
 
   function render({ scrollTop = false, focus = "" } = {}) {
@@ -1800,6 +1697,11 @@
     window.EatGuide?.onRender({ scene: mainScene(), room: { isHost: state.room?.host_id === state.profile.uid },
       modalOpen: Boolean(state.activeModal) });
     if (scrollTop) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const newDesk = copy ? main.querySelector("#ballot-progress") : null;
+    const sharesDesk = Boolean(newDesk && oldDesk);
+    const newDeskRect = sharesDesk ? newDesk.getBoundingClientRect() : null;
+    const preset = MOTION.scenes[motion];
+    const landing = copy ? measureLanding(main, sharesDesk ? newDesk : null, preset) : null;
     if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
     tickCounters(app, animated && !motion);
     if (animated) scheduleBoxBumps();
@@ -1807,22 +1709,19 @@
     if (!motion && animated) popLastPress(app);
     else lastPress = null;
     if (copy) {
-      const newDesk = main.querySelector("#ballot-progress");
-      const sharesDesk = Boolean(newDesk && oldDesk);
       if (sharesDesk) {
         // 投签台在两页之间保持连续：从旧位置滑到新位置，而不是消失再出现。
         // 旧副本里只把它隐藏、保留占位，其余旧内容才不会上移叠到新投签台上。
         oldDesk.style.visibility = "hidden";
-        const newRect = newDesk.getBoundingClientRect();
         const limit = innerHeight * 0.6;
-        const dx = oldDeskRect.left - newRect.left;
-        const dy = Math.max(-limit, Math.min(limit, oldDeskRect.top - newRect.top));
+        const dx = oldDeskRect.left - newDeskRect.left;
+        const dy = Math.max(-limit, Math.min(limit, oldDeskRect.top - newDeskRect.top));
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
           newDesk.animate([{ transform: `translate3d(${dx}px, ${dy}px, 0)` }, { transform: "none" }],
             { duration: 480, easing: MOTION.spring });
         }
       }
-      landBlocks(sceneBlocks(main, sharesDesk ? newDesk : null), MOTION.scenes[motion] || MOTION.scenes.forward);
+      landBlocks(landing, preset, MOTION.spring);
 
       // Only the departing content is inert. The incoming page is already interactive.
       const layer = document.createElement("div");
@@ -1894,7 +1793,7 @@
     main.style.setProperty("--meh-scale", mehScale());
     main.innerHTML = state.screen === "room" && state.room ? renderRoomScreen() : renderHomeScreen();
     delete main.dataset.motion;
-    app.querySelector("#modal-root").innerHTML = renderModal();
+    renderModalLayer(app);
     if (previousModal && state.activeModal && !modalWasSame) {
       app.querySelector(".modal-backdrop")?.classList.add("is-switching");
     }
@@ -1911,13 +1810,25 @@
     }
     const toastSlot = app.querySelector(".toast-slot");
     if (state.toast && state.toast.parentElement !== toastSlot) toastSlot.append(state.toast);
-    document.body.classList.toggle("modal-open", Boolean(state.activeModal));
     bindEvents();
     bindSwipeGesture();
     state.swipeMotion = null;
     state.resultMotion = false;
     if (state.shortlist) state.shortlist.motion = null;
+    observeAmbientMotion(app);
     if (state.draw) animateDraw();
+  }
+
+  function renderModalLayer(app) {
+    const root = app.querySelector("#modal-root");
+    // 房间实时变化时保留确认框的节点和焦点。
+    if (state.activeModal !== "room-confirmation" || !root.querySelector("[data-confirm-cancel]")) {
+      root.innerHTML = renderModal();
+    }
+    const confirmationOpen = state.activeModal === "room-confirmation";
+    app.querySelector("header").inert = confirmationOpen;
+    app.querySelector("main").inert = confirmationOpen;
+    document.body.classList.toggle("modal-open", Boolean(state.activeModal));
   }
 
   function renderHomeScreen() {
@@ -1978,7 +1889,7 @@
           ${ZONE_OPTIONS.map(
             (z) => `
             <button type="button" class="chip ${f.zones.includes(z.id) ? "active" : ""}"
-                    data-action="toggle-zone" data-id="${z.id}">${escapeHtml(z.label)} <span class="zone-count">${zoneCountFor(z.id)}</span></button>`
+                    data-action="toggle-zone" data-id="${z.id}" aria-pressed="${f.zones.includes(z.id)}">${escapeHtml(z.label)} <span class="zone-count">${zoneCountFor(z.id)}</span></button>`
           ).join("")}
         </div>
 
@@ -2011,19 +1922,19 @@
           ${CUISINE_OPTIONS.map(
             (c) => `
             <button type="button" class="chip exclude ${f.excludedCuisines.includes(c.id) ? "active" : ""}"
-                    data-action="toggle-exclude" data-id="${c.id}">${c.label}</button>`
+                    data-action="toggle-exclude" data-id="${c.id}" aria-pressed="${f.excludedCuisines.includes(c.id)}">${c.label}</button>`
           ).join("")}
         </div>
 
         <div class="section-label">
           <span>排雷偏好</span>
-          <span class="section-hint">${previewPoolCount} 家符合</span>
+          <span class="section-hint" data-filter-count>${previewPoolCount} 家符合</span>
         </div>
         <div class="chip-group" style="margin-bottom: 14px;">
-          <button type="button" class="chip ${f.wantHotSoup ? "active" : ""}" data-action="toggle-flag" data-flag="wantHotSoup">🍲 想喝热汤暖胃</button>
-          <button type="button" class="chip ${f.avoidCashOnly ? "active" : ""}" data-action="toggle-flag" data-flag="avoidCashOnly">💳 避开 Cash Only</button>
-          <button type="button" class="chip ${f.needLargeTable ? "active" : ""}" data-action="toggle-flag" data-flag="needLargeTable">👥 5人+需大桌好坐</button>
-          <button type="button" class="chip ${f.noHeavyQueue ? "active" : ""}" data-action="toggle-flag" data-flag="noHeavyQueue">⚡ 赶时间不排长队</button>
+          <button type="button" class="chip ${f.wantHotSoup ? "active" : ""}" data-action="toggle-flag" data-flag="wantHotSoup" aria-pressed="${f.wantHotSoup}">🍲 想喝热汤暖胃</button>
+          <button type="button" class="chip ${f.avoidCashOnly ? "active" : ""}" data-action="toggle-flag" data-flag="avoidCashOnly" aria-pressed="${f.avoidCashOnly}">💳 避开 Cash Only</button>
+          <button type="button" class="chip ${f.needLargeTable ? "active" : ""}" data-action="toggle-flag" data-flag="needLargeTable" aria-pressed="${f.needLargeTable}">👥 5人+需大桌好坐</button>
+          <button type="button" class="chip ${f.noHeavyQueue ? "active" : ""}" data-action="toggle-flag" data-flag="noHeavyQueue" aria-pressed="${f.noHeavyQueue}">⚡ 赶时间不排长队</button>
         </div>
         ${f.mode === "quick" ? `
           <div class="section-label"><span>推荐顺序</span></div>
@@ -2036,10 +1947,10 @@
               aria-pressed="${f.recentPolicy === "taste"}">按口味推荐</button>
           </div>
           ${f.recentPolicy === "taste" ? `
-            <div class="chip-group taste-modes" aria-label="推荐档位">${Object.entries(window.EatTaste.TASTE_MODES).map(([id, mode]) =>
+            <div class="chip-group taste-modes" aria-label="推荐档位">${Object.entries(Taste.TASTE_MODES).map(([id, mode]) =>
               `<button type="button" class="chip ${f.tasteMode === id ? "active" : ""}" data-action="set-taste-mode" data-value="${id}"
                 aria-pressed="${f.tasteMode === id}">${mode.label}</button>`).join("")}</div>
-            <p class="panel-sub taste-help">${tasteModeOf(f).hint}。参考你的餐后评分、常吃的菜和同桌自愿分享的口味倾向。最后开奖仍是等概率抽签。
+            <p class="panel-sub taste-help"><span data-taste-hint>${tasteModeOf(f).hint}</span>。参考你的餐后评分、常吃的菜和同桌自愿分享的口味倾向。最后开奖仍是等概率抽签。
               ${Object.keys(personalTaste()).length ? "" : '<button type="button" class="plain-action" data-action="open-taste-wall">先选几道常吃的菜 →</button>'}</p>` : ""}` : ""}
         </details>
 
@@ -2067,9 +1978,7 @@
 
         <div class="create-footer">
           <div>
-            <span data-candidate-note>${previewPoolCount === 0 ? "没有符合条件的餐厅"
-              : f.mode === "quick" && previewPoolCount < f.dealCount ? `最多可放 ${previewPoolCount} 家`
-                : f.maxBudget ? "价格待核的店未计入" : ""}</span>
+            <span data-candidate-note>${candidateNote(f, previewPoolCount)}</span>
             <div class="secondary-links-row">
               <button type="button" class="plain-action" data-action="focus-join">有四位邀请码？进房 →</button>
               <button type="button" class="plain-action" data-action="open-modal" data-modal="db">浏览餐厅库 (${state.restaurants.length})</button>
@@ -2116,6 +2025,32 @@
       </aside>
       </div>
     `;
+  }
+
+  function candidateNote(filters, count) {
+    if (!count) return "没有符合条件的餐厅";
+    if (filters.mode === "quick" && count < filters.dealCount) return `最多可放 ${count} 家`;
+    return filters.maxBudget ? "价格待核的店未计入" : "";
+  }
+
+  function updateSetupCounts() {
+    const root = document.querySelector(".filter-window");
+    if (!root) return;
+    const filters = state.createForm;
+    const count = filterEligibleRestaurants({ filters, participants: { [state.profile.uid]: state.profile } }).length;
+    root.querySelector('[data-tick="pool-count"]').textContent = String(count).padStart(2, "0");
+    root.querySelector("[data-filter-count]").textContent = `${count} 家符合`;
+    root.querySelector("[data-candidate-note]").textContent = candidateNote(filters, count);
+    root.querySelector('[data-action="create-room"]').disabled = count === 0;
+    tickCounters(root, !reducedMotion());
+  }
+
+  function updateZoneControls() {
+    const zones = state.createForm.zones;
+    document.querySelectorAll('[data-action="toggle-zone"], [data-action="all-zones"]').forEach((button) => {
+      setPressed(button, button.dataset.id ? zones.includes(button.dataset.id) : zones.length === ZONE_OPTIONS.length);
+    });
+    updateSetupCounts();
   }
 
   function renderRoomScreen() {
@@ -2752,78 +2687,6 @@
   // ============================================================
   // 开奖票券与音效
   // ============================================================
-  let audioCtx = null;
-
-  function ensureCaseAudio() {
-    if (state.caseMuted) return null;
-    try {
-      const AudioCtor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtor) return null;
-      if (!audioCtx) audioCtx = new AudioCtor();
-      if (audioCtx.state === "suspended") void audioCtx.resume();
-      return audioCtx;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function playCaseUnlock() {
-    const ctx = ensureCaseAudio();
-    if (!ctx) return;
-    try {
-      const now = ctx.currentTime;
-      [260, 390].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "square";
-        osc.frequency.setValueAtTime(freq, now + i * 0.055);
-        gain.gain.setValueAtTime(0.05, now + i * 0.055);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.05);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now + i * 0.055);
-        osc.stop(now + i * 0.055 + 0.055);
-      });
-    } catch (_) {}
-  }
-
-  function playCaseTick(progress = 0) {
-    const ctx = ensureCaseAudio();
-    if (!ctx) return;
-    try {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      const baseFreq = 720 + progress * 260;
-      osc.frequency.setValueAtTime(baseFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(240, now + 0.018);
-      gain.gain.setValueAtTime(0.055, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.022);
-    } catch (_) {}
-  }
-
-  function playCaseWin() {
-    const ctx = ensureCaseAudio();
-    if (!ctx) return;
-    try {
-      const now = ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.065);
-        gain.gain.setValueAtTime(0.075, now + idx * 0.065);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.28);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now + idx * 0.065);
-        osc.stop(now + idx * 0.065 + 0.3);
-      });
-    } catch (_) {}
-  }
-
   function caseSessionKey(room) {
     return `ucl_eat_case_opened_${room.room_code}_${room.round}`;
   }
@@ -2838,37 +2701,28 @@
     try { sessionStorage.setItem(caseSessionKey(room), "1"); } catch (_) {}
   }
 
-  function seededPrng(seedInput) {
-    let a = (Number(seedInput) >>> 0) || 0x9e3779b9;
-    return () => {
-      a = (a + 0x6d2b79f5) >>> 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
   function drawPending(room) {
     return Boolean(room?.status === "revealed" && room.result?.drawAt && !room.result.winnerId);
   }
 
   function checkSharedDraw(room, draw) {
+    if (document.hidden) return;
     const delay = Math.max(150, room.localDrawAt - performance.now() || 0);
     state.drawCheckTimer = setTimeout(async () => {
-      if (state.draw !== draw) return;
+      if (state.draw !== draw || document.hidden) return;
       let next;
       try {
         next = await sync.fetchRoom(room.room_code);
       } catch (error) {
-        if (state.draw !== draw) return;
-        if (/尚未加入|没有该成员/.test(error.message)) {
+        if (state.draw !== draw || document.hidden) return;
+        if (error.code === "NOT_MEMBER") {
           exitRoom("你已不在这个房间里。");
           return;
         }
         state.drawCheckTimer = setTimeout(() => checkSharedDraw(room, draw), 600);
         return;
       }
-      if (state.draw !== draw) return;
+      if (state.draw !== draw || document.hidden) return;
       if (drawPending(next)) {
         checkSharedDraw(next, draw);
       } else {
@@ -2902,8 +2756,6 @@
     const selected = random ? proof.slot - 1 : 0;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reel = random ? buildReel(pool.length, selected, proof.ticket) : null;
-    const jitterRng = seededPrng((proof?.ticket || 17) ^ 0x5f3759df);
-    const offCenterRatio = random ? (jitterRng() * 2 - 1) * 0.24 : 0;
     const rollingAt = !replayReceipts && Number.isFinite(room.localDrawAt) ? room.localDrawAt + 650 : null;
     const synced = rollingAt !== null;
     if (reel) primeCandidatePhotos([...new Set(reel.slots.slice(REEL_FIRST - 2, REEL_FIRST + 3))].map((slot) => pool[slot]));
@@ -2916,7 +2768,6 @@
       rollingAt,
       revealAt: synced ? rollingAt + (random ? 5000 : 850) : null,
       reel,
-      offCenterRatio,
       gold: isGoldTicketResult(result),
       phase: !synced && packed ? "packing" : "sealed",
       replaying: replayReceipts && !reduced && state.depositMotions.length > 0,
@@ -2930,6 +2781,8 @@
   function stopDrawFrame() {
     if (state.drawFrame) cancelAnimationFrame(state.drawFrame);
     state.drawFrame = 0;
+    state.stopDrawResize?.();
+    state.stopDrawResize = null;
   }
 
   function cancelDraw() {
@@ -2986,31 +2839,6 @@
   const ticketBarcode = `<svg class="ticket-barcode" width="52" height="23" viewBox="0 0 52 23" aria-hidden="true">
     <path fill="currentColor" d="M0 0h2v23H0zm4 0h1v23H4zm4 0h3v23H8zm6 0h2v23h-2zm4 0h1v23h-1zm4 0h4v23h-4zm6 0h1v23h-1zm3 0h3v23h-3zm6 0h2v23h-2zm4 0h1v23h-1zm3 0h4v23h-4zm6 0h2v23h-2z"/>
   </svg>`;
-
-  const REEL_FIRST = 2;
-  const REEL_DURATION = 4100;
-
-  function buildReel(size, winner, ticket) {
-    const rand = seededPrng(ticket);
-    const order = Array.from({ length: size }, (_, i) => i);
-    for (let i = size - 1; i > 0; i -= 1) {
-      const j = Math.floor(rand() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
-    }
-    const first = REEL_FIRST % size;
-    if (order[first] === winner) {
-      const next = (first + 1) % size;
-      [order[first], order[next]] = [order[next], order[first]];
-    }
-    const stop = REEL_FIRST + Math.max(size + 1, 35);
-    const slots = Array.from({ length: stop + 5 }, (_, i) => order[i % size]);
-    // Every entry appears before the stop, even when the pool is large.
-    slots[stop] = winner;
-    const neighbor = order[(order.indexOf(winner) + 1) % size];
-    if (slots[stop - 1] === winner) slots[stop - 1] = neighbor;
-    if (slots[stop + 1] === winner) slots[stop + 1] = neighbor;
-    return { slots, stop };
-  }
 
   function caseReel(draw) {
     const counts = draw.pool.reduce((map, id) => map.set(id, (map.get(id) || 0) + 1), new Map());
@@ -3146,136 +2974,6 @@
         </div>
       </section>
     </section>`;
-  }
-
-  function animateDraw() {
-    const draw = state.draw;
-    if (!draw || draw.pending) return;
-    if (draw.phase === "packing") {
-      const panel = document.getElementById("ballot-progress");
-      let received = -1;
-      function packingFrame(now) {
-        if (state.draw !== draw || !panel?.isConnected) return;
-        if (draw.replaying) {
-          const active = state.depositMotions.filter((motion) => motion.start <= now).length;
-          if (active !== received) {
-            received = active;
-            panel.innerHTML = ballotProgressContent(state.room, true, true);
-          }
-        }
-        if (now >= draw.packingUntil) {
-          if (!draw.pool.length) {
-            finishDraw();
-            return;
-          }
-          draw.phase = "sealed";
-          draw.started = now;
-          render();
-          return;
-        }
-        state.drawFrame = requestAnimationFrame(packingFrame);
-      }
-      state.drawFrame = requestAnimationFrame(packingFrame);
-      return;
-    }
-    const machine = document.querySelector("[data-draw-phase]");
-    if (!machine) return;
-    const track = machine.querySelector("[data-case-track]");
-    const width = track ? Number.parseFloat(getComputedStyle(track.firstElementChild).width) : 0;
-    const step = track ? width + Number.parseFloat(getComputedStyle(track).columnGap) : 0;
-    const meter = machine.querySelector("[data-draw-progress]");
-    const resultButton = machine.querySelector('[data-action="show-draw-result"]');
-    const status = machine.querySelector("[data-case-status]");
-    const announcement = machine.querySelector("[data-draw-announcement]");
-    const options = [...document.querySelectorAll("[data-draw-rest]")];
-    let highlighted = draw.index;
-    let currentSlot = -1;
-    let lastLabel = -1;
-    const duration = draw.synced ? draw.revealAt - draw.rollingAt : draw.random ? state.drawDurationMs : 850;
-
-    function paint(index) {
-      const restId = draw.pool[index];
-      options.forEach((row) => row.classList.toggle("current", row.dataset.drawRest === restId));
-      highlighted = index;
-      draw.index = index;
-    }
-
-    function positionReel(progress) {
-      const position = REEL_FIRST + (draw.reel.stop - REEL_FIRST) * progress;
-      const offCenter = (draw.offCenterRatio || 0) * width * progress;
-      track.style.transform = `translate3d(${-(position * step + width / 2 + offCenter)}px,0,0)`;
-      const slot = Math.round(position);
-      if (slot === currentSlot) return;
-      track.children[currentSlot]?.classList.remove("current");
-      track.children[slot]?.classList.add("current");
-      if (currentSlot !== -1 && progress < 1) playCaseTick(progress);
-      currentSlot = slot;
-      if (draw.phase !== "sealed" && draw.reel.slots[slot] !== undefined) paint(draw.reel.slots[slot]);
-    }
-
-    function rollProgress(t) {
-      return 0.86 * (1 - (1 - t) ** 3.4) + 0.14 * t;
-    }
-
-    if (track) {
-      const currentProgress = Math.min(1, Math.max(0, (performance.now() - draw.started) / duration));
-      positionReel(draw.phase === "settled" ? 1 : draw.phase === "rolling" ? rollProgress(currentProgress) : 0);
-    }
-
-    function frame(now) {
-      if (state.draw !== draw || !machine.isConnected) return;
-      let elapsed = Math.max(0, now - draw.started);
-      if (draw.phase === "sealed" && elapsed >= 450) {
-        if (draw.reduced && draw.synced && now < draw.revealAt) {
-          state.drawFrame = requestAnimationFrame(frame);
-          return;
-        }
-        if (draw.reduced || draw.pool.length === 0) {
-          finishDraw();
-          return;
-        }
-        draw.phase = machine.dataset.drawPhase = track ? "rolling" : "opening";
-        draw.started = draw.rollingAt ?? now;
-        elapsed = Math.max(0, now - draw.started);
-        status.textContent = track ? "滚轴减速中…" : "正在揭晓…";
-        triggerMascotExpr("wow", "转起来了！", 1400);
-        if (!track) machine.querySelector("[data-draw-paper]")?.classList.add("is-unfolding");
-        playCaseUnlock();
-      }
-      if (draw.phase === "rolling" || draw.phase === "opening") {
-        const progress = Math.min(1, elapsed / duration);
-        if (track) positionReel(rollProgress(progress));
-        meter.style.setProperty("--draw-progress", progress);
-        const label = Math.floor(progress * 10) * 10;
-        if (label !== lastLabel) {
-          meter.setAttribute("aria-valuenow", String(label));
-          lastLabel = label;
-        }
-        if (progress >= 1) {
-          paint(draw.selected);
-          const winner = drawName(draw.pool[draw.selected]);
-          announcement.textContent = "本轮结果 " + winner;
-          status.textContent = (draw.gold ? "✨ 金签抽中 " : draw.random ? "抽中 " : "本轮结果 ") + winner;
-          triggerMascotExpr("star", draw.gold ? "✨ 欧皇金签！！" : "就吃这家！", 2000);
-          if (!track) {
-            machine.querySelector("[data-draw-caption]").textContent = "本轮结果";
-            machine.querySelector("[data-draw-name]").textContent = winner;
-            machine.querySelector("[data-draw-number]").textContent = "01";
-          }
-          if (resultButton) resultButton.textContent = "打开 WINNER.TXT →";
-          draw.phase = machine.dataset.drawPhase = "settled";
-          draw.started = draw.revealAt ?? now;
-          playCaseWin();
-        }
-      }
-      if (draw.phase === "settled" && now - draw.started >= 950) {
-        finishDraw();
-        return;
-      }
-      state.drawFrame = requestAnimationFrame(frame);
-    }
-
-    state.drawFrame = requestAnimationFrame(frame);
   }
 
   function finishDraw() {
@@ -3429,95 +3127,26 @@
   function renderModal() {
     if (!state.activeModal) return "";
 
+    if (state.activeModal === "room-confirmation") {
+      const { title, message, label } = state.roomConfirmation;
+      return renderSheet(escapeHtml(title), `
+        <p class="panel-sub">${escapeHtml(message)}</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-confirm-cancel>取消</button>
+          <button type="button" class="btn btn-primary" data-action="confirm-room-action">${escapeHtml(label)}</button>
+        </div>`);
+    }
+
     if (state.activeModal === "meal-review") {
-      const visit = state.reviewDraft;
-      const restaurant = findCatalogRestaurant(visit.id);
-      const sigDishes = (restaurant?.signatureDishes || []).map((d) => d.name).filter(Boolean);
-      const feedbackTags = window.EatTaste.FEEDBACK_TAGS || [];
-      const currentPref = visit.preference || "normal";
-      return renderSheet("记录餐后反馈", `
-        <p class="meal-title">${escapeHtml(restaurant?.nameZh || restaurant?.name || "这次饭局")}</p>
-        <p class="meal-subtitle">${restaurant ? `${escapeHtml(restaurant.area)} · ${escapeHtml(restaurant.cuisineLabel || "")}` : "记录真实用餐感受，下次推荐更准"}</p>
-        <form class="meal-form" id="meal-review-form">
-          <div class="meal-field-group">
-            <div class="meal-field-label"><span>整体打分</span><small>必选</small></div>
-            <div class="star-picker" role="radiogroup" aria-label="1至5星评分">
-              <div class="star-buttons">
-                ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= (visit.rating || 0) ? "lit" : ""}"
-                  data-action="set-review-rating" data-rating="${n}" role="radio" aria-checked="${visit.rating === n}"
-                  aria-label="${n}星">★</button>`).join("")}
-              </div>
-              <span class="star-caption">${escapeHtml(RATING_CAPTIONS[visit.rating] || "点击星星打分 (1–5★)")}</span>
-            </div>
-          </div>
-
-          ${sigDishes.length ? `<div class="meal-field-group">
-            <div class="meal-field-label"><span>店内招牌菜打卡</span><small>点选必点或避雷</small></div>
-            <div class="dish-feedback-list">
-              ${sigDishes.map((dishName) => {
-                const isGood = (visit.likedDishes || []).includes(dishName);
-                const isBad = (visit.dislikedDishes || []).includes(dishName);
-                return `<div class="dish-feedback-row">
-                  <span class="dish-feedback-name">${escapeHtml(dishName)}</span>
-                  <div class="dish-feedback-actions">
-                    <button type="button" class="dish-toggle good ${isGood ? "active" : ""}"
-                      data-action="toggle-review-dish" data-kind="good" data-dish="${escapeHtml(dishName)}">👍 必点</button>
-                    <button type="button" class="dish-toggle bad ${isBad ? "active" : ""}"
-                      data-action="toggle-review-dish" data-kind="bad" data-dish="${escapeHtml(dishName)}">💣 踩雷</button>
-                  </div>
-                </div>`;
-              }).join("")}
-            </div>
-          </div>` : ""}
-
-          <div class="btn-row">
-            <div class="meal-field-group">
-              <label class="meal-field-label" for="meal-dish"><span>其他菜品</span><small>选填</small></label>
-              <input class="input-box" name="dish" id="meal-dish" maxlength="100" value="${escapeHtml(visit.dish)}" placeholder="补充好吃的菜名">
-            </div>
-            <div class="meal-field-group" style="max-width:155px;">
-              <label class="meal-field-label" for="meal-spend"><span>实付人均 £</span><small>选填</small></label>
-              <input class="input-box" name="spend" id="meal-spend" type="number" min="1" max="300" step="0.5"
-                value="${escapeHtml(visit.spend ?? "")}" placeholder="如 16.5">
-            </div>
-          </div>
-
-          <div class="meal-field-group">
-            <div class="meal-field-label"><span>用餐体验标签</span><small>可多选，微调口味模型</small></div>
-            <div class="chip-group">
-              ${feedbackTags.map((tag) => `<button type="button" class="chip ${(visit.tags || []).includes(tag.id) ? "active" : ""}"
-                data-action="toggle-review-tag" data-tag="${tag.id}">${escapeHtml(tag.label)}</button>`).join("")}
-            </div>
-          </div>
-
-          <div class="meal-field-group">
-            <div class="meal-field-label"><span>下次选店倾向</span><small>影响个人推荐排序</small></div>
-            <div class="pref-segmented" role="radiogroup" aria-label="下次选店倾向">
-              <button type="button" class="pref-btn ${currentPref === "normal" ? "active" : ""}" data-action="set-review-pref" data-pref="normal">✨ 正常推荐</button>
-              <button type="button" class="pref-btn ${currentPref === "boost" ? "active" : ""}" data-action="set-review-pref" data-pref="boost">❤️ 偏爱加权</button>
-              <button type="button" class="pref-btn ${currentPref === "avoid" ? "active" : ""}" data-action="set-review-pref" data-pref="avoid">🚫 个人避雷</button>
-            </div>
-          </div>
-
-          <div class="meal-field-group">
-            <label class="meal-field-label" for="meal-note"><span>私密备忘录</span><small>仅保存在本机浏览器</small></label>
-            <textarea class="input-box" name="note" id="meal-note" maxlength="400" rows="3" placeholder="记录口味细节、拼桌体验或下次点单提醒…">${escapeHtml(visit.note)}</textarea>
-          </div>
-
-          <div class="btn-row">
-            ${visit.isExisting ? `<button class="btn btn-danger-soft" type="button" style="flex:0 0 auto;width:auto;"
-              data-action="delete-meal-review" data-key="${escapeHtml(visit.key)}">删除记录</button>` : ""}
-            <button class="btn btn-primary" type="submit">保存餐后反馈</button>
-          </div>
-        </form>`, "cancel-meal-review");
+      return renderMealReview(state.reviewDraft, findCatalogRestaurant(state.reviewDraft.id));
     }
 
     if (state.activeModal === "meals") {
       const dateFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeZone: "Europe/London" });
       const summary = visitSummary();
       const taste = personalTaste();
-      const labels = window.EatTaste.FEATURE_LABELS || {};
-      const tagMap = new Map((window.EatTaste.FEEDBACK_TAGS || []).map((t) => [t.id, t]));
+      const labels = Taste.FEATURE_LABELS || {};
+      const tagMap = new Map((Taste.FEEDBACK_TAGS || []).map((t) => [t.id, t]));
       const sortedTaste = Object.entries(taste)
         .filter(([, score]) => score !== 0)
         .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
@@ -3660,7 +3289,7 @@
       return renderSheet("选几道你常吃的菜", `
         <p class="panel-sub">选 3–8 类平时常点的菜，「按口味推荐」会先参考这些。之后的餐后评分会逐渐覆盖这里的选择。</p>
         <div class="taste-wall">${tasteWallTiles().map((tile) => {
-          const label = window.EatTaste.DISH_CATEGORIES[tile.id];
+          const label = Taste.DISH_CATEGORIES[tile.id];
           const [emoji, ...words] = label.split(" ");
           return `<button type="button" class="taste-tile" data-action="toggle-seed" data-id="${escapeHtml(tile.id)}" aria-pressed="${selected.has(tile.id)}">
             ${tile.photo ? `<img src="${escapeHtml(tile.photo)}" alt="" loading="lazy" decoding="async" draggable="false">`
@@ -3684,7 +3313,7 @@
             <div class="section-label">选择头像与昵称</div>
             <div class="chip-group" style="margin-bottom:10px;">
               ${AVATARS.map(
-                (av) => `<button type="button" class="chip ${state.profileAvatarDraft === av ? "active" : ""}" data-action="pick-avatar" data-avatar="${av}">${av}</button>`
+                (av) => `<button type="button" class="chip ${state.profileAvatarDraft === av ? "active" : ""}" data-action="pick-avatar" data-avatar="${av}" aria-pressed="${state.profileAvatarDraft === av}">${av}</button>`
               ).join("")}
             </div>
             <input id="prof-name-input" class="input-box" value="${escapeHtml(state.profileNameDraft)}" maxlength="16" placeholder="输入你的昵称" />
@@ -3694,7 +3323,7 @@
               ${DIETARY_OPTIONS.map(
                 (d) => `
                 <button type="button" class="chip ${state.profileDietaryDraft.includes(d.id) ? "active" : ""}"
-                        data-action="toggle-my-diet" data-id="${d.id}">${d.label}</button>`
+                        data-action="toggle-my-diet" data-id="${d.id}" aria-pressed="${state.profileDietaryDraft.includes(d.id)}">${d.label}</button>`
               ).join("")}
             </div>
 
@@ -3795,238 +3424,6 @@
   // ============================================================
   // 手势滑动控制（左滑 ❌ 删掉 / 右滑 ✅ 可以吃）
   // ============================================================
-  function renderSheet(title, body, close = "close-modal") {
-    return `<div class="modal-backdrop" data-action="${close === "close-modal" ? "backdrop-close" : ""}">
-      <section class="modal-sheet meal-sheet" role="dialog" aria-modal="true" aria-labelledby="meal-title">
-        <div class="window-bar"><h3 id="meal-title">${title}</h3>
-          <button class="window-close" aria-label="关闭${title}" data-action="${close}">×</button>
-        </div>
-        <div class="window-body">${body}</div>
-      </section>
-    </div>`;
-  }
-
-  let swipeAnimating = false;
-
-  function animateSwipeCommit(direction, commit) {
-    const card = document.querySelector("[data-gesture]");
-    if (state.savingBallot) return;
-    const mode = direction === "meh" ? "meh" : (direction === true || direction === "like") ? "like" : "pass";
-    if (!card || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (mode === "like") {
-        state.skipStreak = 0;
-        triggerQianxiangToast("咕嘟～吃进去了", 1400);
-        triggerMascotExpr("happy", "", 1200);
-      } else if (mode === "pass") {
-        state.skipStreak += 1;
-      }
-      commit();
-      return;
-    }
-    if (swipeAnimating) return;
-    swipeAnimating = true;
-    if (mode === "meh") {
-      const nextScale = mehScale(state.mehPresses + 1);
-      document.getElementById("main-view")?.style.setProperty("--meh-scale", nextScale);
-    }
-    const stamp = card.querySelector(`.swipe-stamp.${mode}`);
-    if (stamp) stamp.style.opacity = "1";
-    card.classList.remove("dragging", "card-enter");
-    card.style.setProperty("--lift", "1");
-
-    const mascotBox = mode === "like" ? document.querySelector("#main-view .qianxiang-mascot") : null;
-    if (mode === "like" && mascotBox) {
-      state.skipStreak = 0;
-      const cardRect = card.getBoundingClientRect();
-      const boxRect = mascotBox.getBoundingClientRect();
-      const dx = Math.round(boxRect.left + boxRect.width * 0.5 - (cardRect.left + cardRect.width * 0.5));
-      const dy = Math.round(boxRect.top + 16 - (cardRect.top + Math.min(180, cardRect.height * 0.35)));
-      card.style.setProperty("--slot-dx", `${dx}px`);
-      card.style.setProperty("--slot-dy", `${dy}px`);
-      mascotBox.classList.add("open");
-      card.classList.add("fly-into-box");
-      setTimeout(() => {
-        mascotBox.classList.remove("open");
-      }, 410);
-      setTimeout(() => {
-        swipeAnimating = false;
-        triggerQianxiangToast("咕嘟～吃进去了", 1600);
-        state.mascot.face = "happy";
-        state.mascot.say = "";
-        if (card.isConnected) commit();
-        const freshBox = document.querySelector("#main-view .qianxiang-mascot");
-        const freshFlip = document.querySelector("#main-view .qianxiang-flip");
-        freshBox?.classList.add("gulp");
-        freshFlip?.classList.add("is-flipping");
-        triggerMascotExpr("happy", "", 1300);
-      }, 540);
-      return;
-    }
-
-    if (mode === "pass") {
-      state.skipStreak += 1;
-      card.classList.add("fly-skip-left");
-      setTimeout(() => {
-        swipeAnimating = false;
-        if (card.isConnected) commit();
-        triggerMascotExpr(state.skipStreak >= 3 ? "dizzy" : "wink", state.skipStreak >= 3 ? "挑花眼啦…" : "下一家！", 950);
-      }, 330);
-      return;
-    }
-
-    if (mode === "like") state.skipStreak = 0;
-    card.classList.add(mode === "meh" ? "swipe-fly-meh" : "swipe-fly-right");
-    const finish = () => {
-      clearTimeout(timeout);
-      card.removeEventListener("transitionend", onTransition);
-      swipeAnimating = false;
-      if (card.isConnected) commit();
-      if (mode === "like") triggerMascotExpr("happy", "收好啦！", 1000);
-    };
-    const onTransition = (event) => {
-      if (event.target === card && event.propertyName === "transform") finish();
-    };
-    const timeout = setTimeout(finish, 240);
-    card.addEventListener("transitionend", onTransition);
-  }
-
-  function bindSwipeGesture() {
-    const card = document.querySelector("[data-gesture]");
-    if (!card || state.activeModal) return;
-    const controls = new AbortController();
-    const options = { signal: controls.signal };
-    const left = card.querySelector(".swipe-stamp.pass");
-    const right = card.querySelector(".swipe-stamp.like");
-    const accept = (keep) => {
-      animateSwipeCommit(keep, () => {
-        if (card.dataset.gesture === "shortlist") reviewCandidate(card.dataset.id, keep);
-        else applySwipeChoice(keep ? "like" : "pass");
-      });
-    };
-    let gesture;
-
-    function reset() {
-      const id = gesture?.id;
-      gesture = null;
-      card.classList.remove("dragging");
-      card.style.removeProperty("--drag-offset");
-      card.style.removeProperty("--drag-tilt");
-      card.style.removeProperty("--lift");
-      card.classList.remove("is-armed");
-      card.closest(".swipe-stage")?.style.removeProperty("--pull");
-      left.style.opacity = "";
-      right.style.opacity = "";
-      if (id != null && card.hasPointerCapture(id)) card.releasePointerCapture(id);
-    }
-
-    card.addEventListener("pointerdown", (event) => {
-      if (swipeAnimating || !event.isPrimary || event.button !== 0 || gesture
-        || event.target.closest("a, button, summary, input, textarea, select, .dishes-scroll")) return;
-      const now = performance.now();
-      gesture = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        lastX: event.clientX,
-        lastT: now,
-        vx: 0,
-        locked: false,
-        offset: 0,
-        armed: false,
-        pivot: 1
-      };
-      const box = card.getBoundingClientRect();
-      // 抓在卡片下半部时反向倾斜，像真的捏住一张纸
-      gesture.pivot = event.clientY - box.top > box.height * 0.55 ? -1 : 1;
-      card.style.transformOrigin = `${Math.round(event.clientX - box.left)}px ${Math.round(Math.min(box.height, event.clientY - box.top))}px`;
-    }, options);
-
-    window.addEventListener("pointermove", (event) => {
-      if (gesture?.id !== event.pointerId) return;
-      const now = performance.now();
-      const dt = Math.max(1, now - gesture.lastT);
-      gesture.vx = 0.65 * ((event.clientX - gesture.lastX) / dt) + 0.35 * gesture.vx;
-      gesture.lastX = event.clientX;
-      gesture.lastT = now;
-
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      if (!gesture.locked) {
-        if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) {
-          reset();
-          return;
-        }
-        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
-        gesture.locked = true;
-        card.classList.remove("card-enter");
-        card.classList.add("dragging");
-        card.setPointerCapture(event.pointerId);
-      }
-      gesture.offset = dx;
-      const rubber = (value, limit) => Math.sign(value) * (Math.abs(value) <= limit ? Math.abs(value)
-        : limit + (Math.abs(value) - limit) * 0.35);
-      const lift = Math.min(1, Math.abs(dx) / 140);
-      card.style.setProperty("--drag-offset", `${rubber(dx * 0.92, 150).toFixed(1)}px`);
-      card.style.setProperty("--drag-tilt", `${(gesture.pivot * Math.max(-8, Math.min(8, dx * 0.045))).toFixed(2)}deg`);
-      card.style.setProperty("--lift", lift.toFixed(3));
-      card.closest(".swipe-stage")?.style.setProperty("--pull", lift.toFixed(3));
-      const limit = Math.max(54, Math.min(92, card.offsetWidth * 0.18));
-      const armed = Math.abs(dx) >= limit;
-      if (armed !== gesture.armed) {
-        gesture.armed = armed;
-        card.classList.toggle("is-armed", armed);
-        if (armed) navigator.vibrate?.(8);
-      }
-      const strength = Math.min(1, Math.max(0, (Math.abs(dx) - 14) / 58));
-      left.style.opacity = dx < 0 ? String(strength) : "0";
-      right.style.opacity = dx > 0 ? String(strength) : "0";
-    }, options);
-
-    window.addEventListener("pointerup", (event) => {
-      if (gesture?.id !== event.pointerId) return;
-      const { locked, offset, x, vx } = gesture;
-      const threshold = Math.max(54, Math.min(92, card.offsetWidth * 0.18));
-      const displacement = Number.isFinite(event.clientX) ? event.clientX - x : offset;
-      const flicked = Math.abs(vx) > 0.52 && Math.abs(displacement) > 26 && Math.sign(vx) === Math.sign(displacement);
-      if (locked && (Math.abs(displacement) >= threshold || flicked)) {
-        const id = gesture.id;
-        gesture = null;
-        if (id != null && card.hasPointerCapture(id)) card.releasePointerCapture(id);
-        const speed = Math.min(3, Math.max(0.6, Math.abs(vx)));
-        card.style.setProperty("--fly-ms", `${Math.round(Math.max(150, Math.min(260, 260 / speed)))}ms`);
-        accept(displacement > 0);
-        return;
-      }
-      reset();
-    }, options);
-    const cancelGesture = (event) => {
-      if (gesture?.id === event.pointerId) reset();
-    };
-    window.addEventListener("pointercancel", cancelGesture, options);
-    card.addEventListener("lostpointercapture", (event) => {
-      if (event.target === card) cancelGesture(event);
-    }, options);
-    window.addEventListener("blur", reset, options);
-    window.addEventListener("keydown", (event) => {
-      if (swipeAnimating || state.activeModal || event.repeat || event.altKey || event.ctrlKey || event.metaKey
-        || !["ArrowLeft", "ArrowRight", "ArrowDown"].includes(event.key)
-        || event.target.closest?.("input, textarea, select, a, summary, [contenteditable], .dishes-scroll")) return;
-      if (event.key === "ArrowDown") {
-        if (card.dataset.gesture !== "vote" || state.room?.status === SECOND_ROUND) return;
-        event.preventDefault();
-        animateSwipeCommit("meh", () => applySwipeChoice("meh"));
-        return;
-      }
-      event.preventDefault();
-      accept(event.key === "ArrowRight");
-    }, options);
-
-    state.cancelSwipe = () => {
-      controls.abort();
-      if (!swipeAnimating) reset();
-    };
-  }
-
   function applySwipeChoice(choice) {
     const room = state.room;
     if (!room || !["voting", SECOND_ROUND].includes(room.status) || state.savingBallot || !validBallotChoice(room, choice)) return;
@@ -4060,11 +3457,10 @@
       const action = btn.dataset.action;
       lastPress = { action, key: pressKey(btn), time: performance.now() };
 
-      if (action === "go-home") {
-        const handOver = state.room?.host_id === state.profile.uid
-          && Object.keys(state.room.participants || {}).some((id) => id !== state.profile.uid);
-        if (state.room && !confirm(handOver ? "你是房主，离开后房主会转给下一位成员。确定离开吗？" : "确定离开当前房间返回首页吗？")) return;
-        await leaveRoom();
+      if (["go-home", "leave-room", "force-advance", "kick-member"].includes(action)) {
+        if (state.room) requestRoomConfirmation(btn);
+      } else if (action === "confirm-room-action") {
+        await confirmRoomAction();
       } else if (action === "open-modal") {
         state.activeModal = btn.dataset.modal;
         if (state.activeModal === "profile") {
@@ -4078,10 +3474,7 @@
       } else if (action === "open-meal-review") {
         openMealReview(btn.dataset.id, btn.dataset.key);
       } else if (action === "set-review-rating" && state.reviewDraft) {
-        state.reviewDraft.rating = Number(btn.dataset.rating);
-        if (state.reviewDraft.rating === 1 && state.reviewDraft.preference === "normal") state.reviewDraft.preference = "avoid";
-        if (state.reviewDraft.rating === 5 && state.reviewDraft.preference === "normal") state.reviewDraft.preference = "boost";
-        render();
+        updateReviewRating(btn);
       } else if (action === "toggle-review-dish" && state.reviewDraft) {
         const dish = btn.dataset.dish;
         const kind = btn.dataset.kind;
@@ -4096,15 +3489,17 @@
         }
         state.reviewDraft.likedDishes = [...liked];
         state.reviewDraft.dislikedDishes = [...disliked];
-        render();
+        btn.parentElement.querySelectorAll("[data-kind]").forEach((button) => {
+          setPressed(button, (button.dataset.kind === "good" ? liked : disliked).has(dish));
+        });
       } else if (action === "toggle-review-tag" && state.reviewDraft) {
         const tag = btn.dataset.tag;
         const tags = state.reviewDraft.tags || [];
         state.reviewDraft.tags = tags.includes(tag) ? tags.filter((t) => t !== tag) : [...tags, tag];
-        render();
+        setPressed(btn, state.reviewDraft.tags.includes(tag));
       } else if (action === "set-review-pref" && state.reviewDraft) {
         state.reviewDraft.preference = btn.dataset.pref;
-        render();
+        setGroupSelection(btn, "pref", btn.dataset.pref);
       } else if (action === "delete-meal-review") {
         await deleteMealReview(btn.dataset.key);
       } else if (action === "set-meals-filter") {
@@ -4150,11 +3545,12 @@
         else triggerMascotExpr("determined", "认真选！", 1100);
       } else if (action === "all-zones") {
         state.createForm.zones = ZONE_OPTIONS.map(({ id }) => id);
-        render();
+        updateZoneControls();
         triggerMascotExpr("star", "全城好店都来！", 1100);
       } else if (action === "set-taste-mode") {
         state.createForm.tasteMode = btn.dataset.value;
-        render();
+        setGroupSelection(btn, "value", btn.dataset.value);
+        document.querySelector("[data-taste-hint]").textContent = tasteModeOf(state.createForm).hint;
       } else if (action === "open-taste-wall") {
         state.seedDraft = [...(state.profile.seedCategories || [])];
         state.wallReturn = state.activeModal;
@@ -4190,7 +3586,7 @@
         if (arr.includes(zId)) {
           if (arr.length > 1) {
             state.createForm.zones = arr.filter((x) => x !== zId);
-            render();
+            updateZoneControls();
             triggerMascotExpr("sad", `少了 ${zCount} 家…`, 1100);
           } else {
             showToast("至少保留一个觅食区域哦");
@@ -4198,12 +3594,13 @@
           }
         } else {
           state.createForm.zones = [...arr, zId];
-          render();
+          updateZoneControls();
           triggerMascotExpr("wow", `多了 ${zCount} 家！`, 1100);
         }
       } else if (action === "set-budget") {
         state.createForm.maxBudget = Number(btn.dataset.val);
-        render({ focus: `[data-action="set-budget"][data-val="${state.createForm.maxBudget}"]` });
+        setGroupSelection(btn, "val", btn.dataset.val);
+        updateSetupCounts();
       } else if (action === "set-deal-count") {
         state.customDealMode = false;
         state.createForm.dealCount = Number(btn.dataset.val);
@@ -4221,11 +3618,13 @@
         const cid = btn.dataset.id;
         const arr = state.createForm.excludedCuisines;
         state.createForm.excludedCuisines = arr.includes(cid) ? arr.filter((x) => x !== cid) : [...arr, cid];
-        render();
+        setPressed(btn, state.createForm.excludedCuisines.includes(cid));
+        updateSetupCounts();
       } else if (action === "toggle-flag") {
         const flag = btn.dataset.flag;
         state.createForm[flag] = !state.createForm[flag];
-        render();
+        setPressed(btn, state.createForm[flag]);
+        updateSetupCounts();
       } else if (action === "create-room") {
         await onCreateRoom();
       } else if (action === "join-room") {
@@ -4297,12 +3696,6 @@
         render();
       } else if (action === "publish-shortlist") {
         await publishShortlist();
-      } else if (action === "leave-room") {
-        await leaveRoom();
-      } else if (action === "force-advance") {
-        await forceAdvance();
-      } else if (action === "kick-member") {
-        await kickMember(btn.dataset.uid);
       } else if (action === "sim-bot") {
         await simulateClassmateAction();
       } else if (action === "set-view-mode") {
@@ -4355,12 +3748,12 @@
 
       } else if (action === "pick-avatar") {
         state.profileAvatarDraft = btn.dataset.avatar;
-        render();
+        setGroupSelection(btn, "avatar", btn.dataset.avatar);
       } else if (action === "toggle-my-diet") {
         const did = btn.dataset.id;
         const list = state.profileDietaryDraft;
         state.profileDietaryDraft = list.includes(did) ? list.filter((x) => x !== did) : [...list, did];
-        render();
+        setPressed(btn, state.profileDietaryDraft.includes(did));
       } else if (action === "save-profile") {
         const nameInp = document.getElementById("prof-name-input");
         const newName = (nameInp ? nameInp.value.trim() : "") || state.profile.name;
@@ -4462,6 +3855,7 @@
 
   // 启动入口：支持直接点微信群链接 #room=XXXX 自动进房
   async function bootstrap() {
+    bindMotionVisibility();
     const app = document.getElementById("app");
     app.addEventListener("error", handleDishImgError, true);
     app.addEventListener("toggle", (event) => {
@@ -4475,6 +3869,15 @@
       if (!content.childElementCount) content.innerHTML = renderRestaurantCardInner(getRestaurantById(details.dataset.detailsId), "", true);
     }, true);
     app.addEventListener("keydown", (event) => {
+      const star = event.target.closest?.("[data-rating]");
+      if (star && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+        event.preventDefault();
+        const stars = [...star.parentElement.querySelectorAll("[data-rating]")];
+        const direction = ["ArrowRight", "ArrowUp"].includes(event.key) ? 1 : -1;
+        const next = stars[(stars.indexOf(star) + direction + stars.length) % stars.length];
+        updateReviewRating(next);
+        next.focus({ preventScroll: true });
+      }
       if (event.key === "Enter" && event.target.id === "join-code-input") void onJoinRoomByCode(event.target.value);
     });
     document.addEventListener("load", (event) => {
@@ -4534,6 +3937,16 @@
     document.addEventListener("pointerup", endSheetDrag, true);
     document.addEventListener("pointercancel", endSheetDrag, true);
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && state.activeModal === "room-confirmation") {
+        const buttons = document.querySelectorAll("#modal-root .modal-sheet button");
+        if (event.shiftKey && document.activeElement === buttons[0]) {
+          event.preventDefault();
+          buttons[buttons.length - 1]?.focus();
+        } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
+          event.preventDefault();
+          buttons[0]?.focus();
+        }
+      }
       if (event.key === "Escape" && state.activeModal && !event.defaultPrevented) {
         const nextModal = state.activeModal === "meal-review" ? state.reviewReturn
           : state.activeModal === "restaurant-detail" ? "db"
@@ -4551,16 +3964,7 @@
         const parsed = Math.round(Number(field.value));
         if (Number.isInteger(parsed) && parsed >= 2 && parsed <= 15) {
           state.createForm.dealCount = parsed;
-          const previewPoolCount = filterEligibleRestaurants({
-            filters: state.createForm,
-            participants: { [state.profile.uid]: state.profile }
-          }).length;
-          const createBtn = app.querySelector('[data-action="create-room"]');
-          if (createBtn) createBtn.disabled = previewPoolCount === 0;
-          const note = app.querySelector("[data-candidate-note]");
-          if (note) note.textContent = previewPoolCount === 0 ? "没有符合条件的餐厅"
-            : previewPoolCount < parsed ? `最多可放 ${previewPoolCount} 家`
-              : state.createForm.maxBudget ? "价格待核的店未计入" : "";
+          updateSetupCounts();
         }
       }
       if (field.id === "library-search") {
@@ -4615,15 +4019,21 @@
       void saveMealReview();
     });
     let lastAccel = null;
-    let lastShakeAt = 0;
+    let lastShakeAt = -Infinity;
+    document.addEventListener("visibilitychange", () => {
+      lastAccel = null;
+      clearTimeout(state.drawCheckTimer);
+      if (!document.hidden && state.draw?.pending) checkSharedDraw(state.room, state.draw);
+    });
     window.addEventListener("devicemotion", (event) => {
-      if (!state.draw || state.draw.pending || state.draw.synced) return;
+      const draw = state.draw;
+      if (!draw || draw.pending || draw.synced || draw.reduced || document.hidden) return;
       const acc = event.accelerationIncludingGravity;
-      if (!acc || acc.x == null) return;
-      if (lastAccel) {
-        const delta = Math.abs(acc.x - lastAccel.x) + Math.abs(acc.y - lastAccel.y) + Math.abs(acc.z - lastAccel.z);
-        const now = Date.now();
-        if (delta > 23 && now - lastShakeAt > 1100) {
+      if (!acc || ![acc.x, acc.y, acc.z].every(Number.isFinite)) return;
+      const now = performance.now();
+      if (lastAccel?.draw === draw && now - lastAccel.time < 180) {
+        const delta = Math.hypot(acc.x - lastAccel.x, acc.y - lastAccel.y, acc.z - lastAccel.z);
+        if (delta > 18 && now - lastShakeAt > 1100) {
           lastShakeAt = now;
           navigator.vibrate?.(30);
           if (state.draw.phase === "sealed") {
@@ -4634,7 +4044,7 @@
           }
         }
       }
-      lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+      lastAccel = { x: acc.x, y: acc.y, z: acc.z, time: now, draw };
     }, { passive: true });
     let scrollFrame = 0;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");

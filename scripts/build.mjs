@@ -8,12 +8,20 @@ if (photoBase && !/^https:\/\//.test(photoBase)) throw new Error("PHOTO_BASE_URL
 const assetFiles = {
   "/": ["text/html", "index.html"],
   "/css/styles.css": ["text/css", "css/styles.css"],
+  "/css/overlays.css": ["text/css", "css/overlays.css"],
+  "/css/experience.css": ["text/css", "css/experience.css"],
   "/css/guide.css": ["text/css", "css/guide.css"],
   "/js/sync.js": ["text/javascript", "js/sync.js"],
   "/js/taste.js": ["text/javascript", "js/taste.js"],
   "/js/mascot.js": ["text/javascript", "js/mascot.js"],
   "/js/guide.js": ["text/javascript", "js/guide.js"],
   "/js/app.js": ["text/javascript", "js/app.js"],
+  "/js/draw.js": ["text/javascript", "js/draw.js"],
+  "/js/swipe.js": ["text/javascript", "js/swipe.js"],
+  "/js/render-motion.js": ["text/javascript", "js/render-motion.js"],
+  "/js/render.js": ["text/javascript", "js/render.js"],
+  "/fonts/OFL-Baloo2.txt": ["text/plain", "fonts/OFL-Baloo2.txt"],
+  "/fonts/OFL-ZCOOL-KuaiLe.txt": ["text/plain", "fonts/OFL-ZCOOL-KuaiLe.txt"],
   "/data/restaurants.json": ["application/json", "data/restaurants.json"]
 };
 
@@ -32,6 +40,11 @@ const assets = Object.fromEntries(await Promise.all(Object.entries(assetFiles).m
   return [route, [type + "; charset=utf-8", source]];
 })));
 assets["/index.html"] = assets["/"];
+
+for (const file of ["zcool-kuaile-ui.woff2", "baloo2-latin.woff2"]) {
+  const path = "/fonts/" + file;
+  assets[path] = ["font/woff2", (await readFile(path.slice(1))).toString("base64")];
+}
 
 const restaurants = JSON.parse(await readFile("data/restaurants.json", "utf8"));
 const photoPaths = new Set(restaurants.flatMap((restaurant) =>
@@ -60,4 +73,3 @@ try {
 const mb = Buffer.byteLength(bundle) / 1024 / 1024;
 console.log(`dist/server/index.js ${mb.toFixed(2)} MB · ${photoPaths.size} 张菜图${photoBase ? "走 " + photoBase : "内嵌"}`);
 if (mb > 9.5) throw new Error("Worker 包超过 9.5 MB，请设置 PHOTO_BASE_URL 把菜图移到外部存储");
-if (mb > 2.8 && !photoBase) console.warn("⚠️ Worker 包较大（Cloudflare 免费档按压缩后 3 MB 计），菜图再多建议设置 PHOTO_BASE_URL（见 README）。");
